@@ -30,9 +30,10 @@ small{display:block;color:var(--mut);margin-top:10px;line-height:1.7;font-size:1
  <h1>منظم البطولات</h1>
  <p class="s">نظّم بطولتك وشارك الرابط مع أصحابك ليتابعوا النتائج والترتيب والأخبار أولا بأول.</p>
  <div class="card">
-  <a class="btn p" href="https://ihcdldqboucpfrqxhzfd.supabase.co/storage/v1/object/public/app/1-tournaments-0.3.43.apk">تحميل للأندرويد (APK)</a>
-  <a class="btn g" href="../">فتح النسخة على المتصفح</a>
-  <small>الإصدار 0.3.43. بعد التحميل افتح الملف واسمح بالتثبيت من هذا المصدر إذا طلب الجوال ذلك.</small>
+  <a class="btn p" id="open" href="#" style="display:none">فتح في التطبيق</a>
+  <a class="btn p" id="dl" href="https://ihcdldqboucpfrqxhzfd.supabase.co/storage/v1/object/public/app/1-tournaments-0.3.44.apk">تحميل للأندرويد (APK)</a>
+  <a class="btn g" id="web" href="../">فتح النسخة على المتصفح</a>
+  <small>الإصدار 0.3.44. بعد التحميل افتح الملف واسمح بالتثبيت من هذا المصدر إذا طلب الجوال ذلك.</small>
  </div>
  <div class="card">
   <ul>
@@ -42,5 +43,23 @@ small{display:block;color:var(--mut);margin-top:10px;line-height:1.7;font-size:1
   </ul>
  </div>
 </div>
+<script>
+(function(){
+var q=new URLSearchParams(location.search),code=(q.get('join')||'').replace(/[^A-Za-z0-9]/g,'').slice(0,20);
+var android=/Android/i.test(navigator.userAgent),noapp=q.get('noapp')==='1';
+var base='https://tournament-organizer-app.github.io/tournaments/';
+var web=document.getElementById('web');if(code)web.href=base+'?join='+code;
+var note=document.createElement('p');note.className='s';note.id='st';
+var h1=document.querySelector('h1');h1.parentNode.insertBefore(note,h1.nextSibling.nextSibling);
+if(!code){return;}
+if(android){
+ var back=base+'download/?join='+code+'&noapp=1';
+ var intent='intent://tournament-organizer-app.github.io/tournaments/download/?join='+code+'#Intent;scheme=https;package=app.tournaments.organizer;S.browser_fallback_url='+encodeURIComponent(back)+';end';
+ var o=document.getElementById('open');o.href=intent;o.style.display='block';
+ if(noapp){note.textContent='التطبيق غير مثبت عندك. نزّله من الزر ثم افتح هذا الرابط مرة ثانية، وستتابع الدوري تلقائيا.';document.getElementById('dl').className='btn p';o.className='btn g';}
+ else{note.textContent='جاري فتح التطبيق... لو ما انفتح اضغط "فتح في التطبيق".';setTimeout(function(){location.href=intent;},300);}
+}else{note.textContent='للمتابعة افتح الرابط من جوال أندرويد فيه التطبيق، أو تابع من المتصفح.';}
+})();
+</script>
 </body>
 </html>
