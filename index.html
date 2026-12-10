@@ -713,7 +713,7 @@
  var A=window.AndroidApp;
  var qs=location.search||'';
  var mig=/[?&]mig=1/.test(qs), off=/[?&]offline=1/.test(qs);
- var BUILD='6863adb42017';
+ var BUILD='40859888dc6a';
  (function(){try{if(!/^https?:$/.test(location.protocol))return;var qq=location.search||'';if(/[?&]b=/.test(qq))return;var dn=0;try{dn=sessionStorage.getItem('tapp.bld')==='1'?1:0;}catch(e){}
   if(dn)return;
   fetch('https://tournament-organizer-app.github.io/tournaments/build.txt?t='+Date.now(),{cache:'no-store'}).then(function(r){if(!r.ok)return '';return r.text();}).then(function(tx){tx=(tx||'').trim();if(!/^[0-9a-f]{8,32}$/.test(tx)||tx===BUILD)return;
@@ -1065,7 +1065,7 @@ function sheetConfirm(){if(S.sheet!=='confirm'||!S.cf)return '';var k=S.cf.kind,
  var ttl=sm?'محاكاة نتائج المرحلة؟':ra?'حذف كل الجولات':rd?'حذف الجولة '+S.cf.round:(tr?((S.ro||(tt&&tt.role==='mod'))?'إلغاء المتابعة':'حذف البطولة كاملة'):'حذف كل الفرق من المكتبة');
  var txt=sm?'ستُحاكى كل مباريات هذه المرحلة دفعة واحدة وتُحفظ نتائجها فورا، ولا يمكن التراجع.':ra?'سيتم حذف كل الجولات والمباريات ('+S.cf.count+' مباراة'+(S.cf.played?'، منها '+S.cf.played+' بنتيجة':'')+') ولا يمكن التراجع.':rd?'سيتم حذف الجولة '+S.cf.round+' بكل مبارياتها ('+S.cf.count+' مباراة'+(S.cf.played?'، منها '+S.cf.played+' بنتيجة':'')+') ولا يمكن التراجع.':(tr?((S.ro||(tt&&tt.role==='mod'))?'ستتوقف عن متابعة "'+esc(tt?tt.name:'')+'" ولن تظهر في قائمتك.':'سيتم حذف "'+esc(tt?tt.name:'')+'" نهائيا من جهازك ومن الخادم، وتختفي عند جميع المتابعين. لا يمكن التراجع.'):'سيتم حذف '+S.lib.length+' فريق من مكتبتك ولا يمكن التراجع. البطولات الموجودة لا تتأثر.');
  return '<div class="sbg" data-a="closesheet"><div class="sheet"><div class="sh"><h3 style="margin:0 0 6px;color:var(--red)">'+ttl+'</h3><p class="mut" style="margin:0 0 10px;font-size:13.5px">'+txt+'</p><div class="cfn" dir="ltr">'+S.cf.num+'</div><label>اكتب الرقم أعلاه للتأكيد</label>'+msgBox()+'<input id="cfn" inputmode="numeric" dir="ltr" maxlength="3" placeholder="___" style="text-align:center;font-size:22px;letter-spacing:6px"></div><div class="sf row"><button class="red grow" data-a="cfok">'+(tr&&S.ro?'إلغاء المتابعة':(sm?'تأكيد المحاكاة':'حذف'))+'</button><button class="sec" data-a="closesheet">تراجع</button></div></div></div>';}
-var APPVER='0.6.5';var APP_VC=51;var DL_PAGE='https://tournament-organizer-app.github.io/tournaments/download/';function curVC(){try{if(window.AndroidApp&&AndroidApp.versionCode)return AndroidApp.versionCode()|0;}catch(e){}return APP_VC;}
+var APPVER='0.6.6';var APP_VC=52;var DL_PAGE='https://tournament-organizer-app.github.io/tournaments/download/';function curVC(){try{if(window.AndroidApp&&AndroidApp.versionCode)return AndroidApp.versionCode()|0;}catch(e){}return APP_VC;}
 function waLink(){var u=String(S.support||(S.cfg&&S.cfg.support_tg)||'').trim().replace(/^https?:\/\/t\.me\//i,'').replace(/^@/,'');if(/^\+?\d{6,}$/.test(u))return 'https://t.me/+'+u.replace(/\D/g,'');return 'https://t.me/'+(u||'username');}
 function contactCard(){return '<div class="card"><a class="btn sec blk" href="'+waLink()+'" target="_blank" rel="noopener" style="text-decoration:none">تواصل معنا للدعم</a>'+((S.support||(S.cfg&&S.cfg.support_tg))?'':'<p class="mut" style="font-size:12.5px;margin:8px 0 0">اسم المستخدم مؤقت حتى نضع حساب الدعم.</p>')+'</div>';}
 function userCard(){var g=grantOf(S.uid);return '<div class="card"><b>حسابي</b><label>معرّف المستخدم</label><div class="row"><div class="uidbox grow" dir="ltr">'+esc(myUid())+'</div><button class="sec sm" data-a="copyuid">نسخ</button></div><div class="row" style="margin-top:10px"><span class="mut">الخطة الحالية:</span><span class="cnt">'+esc(planLabel())+'</span></div></div>';}
@@ -1600,8 +1600,10 @@ IC2.news=ico('<path d="M4 5h13v14H6a2 2 0 0 1-2-2z"/><path d="M17 9h3v8a2 2 0 0 
 function nwTid(){var t=T();return t&&t.cloud?t.cloud.id:null;}
 function canNews(){var t=T();return !!(S.sess&&t&&t.cloud&&t.role!=='fol'&&ppEntitled());}
 function nwOk(u){return typeof u==='string'&&u.indexOf(SBU+'/storage/v1/object/public/news/')===0;}
+function ppWait(p,what,ms){ms=ms||25000;return new Promise(function(res,rej){var done=false;var tm=setTimeout(function(){if(done)return;done=true;rej(new Error('timeout:'+(what||'')));},ms);Promise.resolve(p).then(function(v){if(done)return;done=true;clearTimeout(tm);res(v);},function(e){if(done)return;done=true;clearTimeout(tm);rej(e);});});}
+function nwErrMsg(m){var x=String(m||'');if(/fetch|network|NetworkError|Failed|timeout|abort/i.test(x))return 'تعذر الاتصال بالخادم. تحقق من الشبكة ثم أعد المحاولة.';if(/JWT|jwt|401|expired|session/i.test(x))return 'انتهت الجلسة. سجّل الدخول من جديد ثم أعد المحاولة.';return 'تعذر تحميل الأخبار من الخادم. أعد المحاولة.';}
 function nwLoad(){var id=nwTid();if(!id||!S.sess){S.news=[];render();return Promise.resolve();}var q='/rest/v1/news?select=id,title,body,image_url,audio_url,published_at,paper_key,paper_no,stage_id,items,tbl,stats,parent_id,video_url&tournament_id=eq.'+encodeURIComponent(id)+'&order=published_at.desc&limit=50';
- return tok().then(function(t){return sbFetch(q,'GET',null,t);}).then(function(r){S.news=r||[];S.nwFor=id;S.nwErr='';ppHeal(T());render();cCntNews();},function(e){S.nwErr=e.message;if(!S.news)S.news=[];render();});}
+ return tok().then(function(t){return sbFetch(q,'GET',null,t);}).then(function(r){S.news=r||[];S.nwFor=id;S.nwErr='';ppHeal(T());render();cCntNews();},function(e){S.nwErr=nwErrMsg(e&&e.message);if(!S.news)S.news=[];render();});}
 function nwDate(s){try{return new Date(s).toLocaleDateString(S.lang==='en'?'en-GB':'ar-EG',{day:'numeric',month:'long',year:'numeric'});}catch(e){return '';}}
 function nwExt(ty){var m={'image/jpeg':'jpg','image/png':'png','image/webp':'webp','audio/mpeg':'mp3','audio/mp3':'mp3','audio/mp4':'m4a','audio/x-m4a':'m4a','audio/m4a':'m4a','audio/aac':'aac','audio/ogg':'ogg','audio/webm':'webm','audio/wav':'wav','audio/x-wav':'wav'};return m[ty]||'bin';}
 function nwUp(blob,ty){return tok().then(function(t){var p=nwTid()+'/'+Date.now()+'-'+Math.floor(Math.random()*1e6)+'.'+nwExt(ty);
@@ -1627,10 +1629,12 @@ function viewNews(){
  h+=ad()+(S.nwPrev?'<div class="card"><b style="display:block;margin-bottom:8px">معاينة العدد</b><img src="'+S.nwPrev+'" alt="" style="width:100%;border-radius:12px;border:1px solid #e5e7eb"><div class="row" style="margin-top:10px"><button class="grow" data-a="nwimg">مشاركة</button><button class="sec" data-a="nwprevclose">إغلاق</button></div></div>':'');
  if(S.nwFor!==t.cloud.id&&!S.nwTried){S.news=null;}
  if(!S.nwTried){S.nwTried=true;setTimeout(nwLoad,0);}
- h+='<div class="row" style="margin-bottom:10px">'+(canNews()?'<button class="grow" data-a="nwnew">'+IC.plus+'خبر جديد</button>':'')+'<button class="sec" data-a="nwshare">تصدير العدد</button><button class="sec" data-a="nwref">تحديث</button></div>'+(canNews()&&ppInfo(t).part.length?'<div class="row" style="margin-bottom:10px"><button class="sec grow" data-a="ppnow"'+(S.ppBusy?' disabled':'')+'>إصدار جريدة الجولة الآن</button></div>'+(ppInfo(t).part[0].played<ppInfo(t).part[0].total?'<small class="mut" style="display:block;margin:-4px 4px 10px">جولة '+ppInfo(t).part[0].r+': لُعبت '+ppInfo(t).part[0].played+' من '+ppInfo(t).part[0].total+'. </small>':''):ppWhy(t));
- if(S.nwErr)h+='<div class="note">'+esc(S.nwErr)+'</div>';
+ h+='<div class="row" style="margin-bottom:10px">'+(canNews()?'<button class="grow" data-a="nwnew">'+IC.plus+'خبر جديد</button>':'')+'<button class="sec" data-a="nwshare">تصدير العدد</button><button class="sec" data-a="nwref">تحديث</button></div>'+(canNews()&&ppInfo(t).part.length?'<div class="row" style="margin-bottom:10px"><button class="sec grow" data-a="ppnow"'+(S.ppBusy?' disabled aria-busy="true" style="opacity:.55;filter:grayscale(1)"':'')+'>'+(S.ppBusy?'جاري الإصدار...':'إصدار جريدة الجولة الآن')+'</button></div>'+(ppInfo(t).part[0].played<ppInfo(t).part[0].total?'<small class="mut" style="display:block;margin:-4px 4px 10px">جولة '+ppInfo(t).part[0].r+': لُعبت '+ppInfo(t).part[0].played+' من '+ppInfo(t).part[0].total+'. </small>':''):ppWhy(t));
+ if(S.ppErrMsg)h+='<div class="card" style="border:1.5px solid #b23b3b;margin-bottom:10px"><b>تعذر إصدار الجريدة</b><div class="note">'+esc(S.ppErrMsg)+'</div><button class="sec blk" style="margin-top:8px" data-a="pphide">إخفاء</button></div>';
  if(S.news===null)h+='<div class="mut" style="text-align:center;padding:30px 0">جاري التحميل...</div>';
+ else if(S.nwErr&&!S.news.length)h+='<div class="card" style="border:1.5px solid #b23b3b"><b>تعذر تحميل الأخبار</b><div class="note">'+esc(S.nwErr)+'</div><button class="sec blk" style="margin-top:10px" data-a="nwref">إعادة المحاولة</button></div>';
  else if(!S.news.length)h+=empty(IC2.news,'لا توجد أخبار بعد',canNews()?'انشر أول خبر لبطولتك.':'عندما ينشر المنظم خبرا يظهر هنا.');
+ if(S.nwErr&&S.news&&S.news.length)h+='<div class="note">'+esc(S.nwErr)+'</div>';
  else{var pps=S.news.filter(function(p){return p.paper_key;}).sort(function(a,b){return String(b.published_at).localeCompare(String(a.published_at));}),mn=S.news.filter(function(p){return !p.paper_key;});
   var ids={};pps.forEach(function(p){ids[p.id]=1;});var orph=mn.filter(function(p){return !p.parent_id||!ids[p.parent_id];});
   if(orph.length)h+='<h3 style="margin:6px 4px 8px">أخبار المنظم</h3><small class="mut" style="display:block;margin:-4px 4px 8px">تنضم إلى أول جريدة تصدر.</small>'+orph.map(function(p){return nwPost(p,canNews());}).join('');
@@ -1755,11 +1759,11 @@ function ppLk(sid,x){return sid+(x.group!=null?'g'+x.group:'');}
 function ppPl(f){return f&&f.hg!=null&&f.ag!=null&&f.hg!==''&&f.ag!=='';}
 function ppRes(f){return !!(f&&(f.ab||ppPl(f)));}
 function ppIssued(){var m={};if(S.news&&S.news.length)S.news.forEach(function(p){if(p&&p.paper_key)m[String(p.paper_key)]=1;});return m;}
-function ppInfo(t){var out={full:[],part:[]};if(!t||!t.stages)return out;var pp=t.pp||{last:{}},have=ppIssued(),known=!!(S.news&&S.nwFor);
+function ppInfo(t){var out={full:[],part:[]};if(!t||!t.stages)return out;var have=ppIssued();
  t.stages.forEach(function(st){if(['league','pots','swiss','groups','ko'].indexOf(st.type)<0||!st.fixtures||!st.fixtures.length)return;
   var rs={};st.fixtures.forEach(function(f){var r=ppR(f);if(!r||!f.home||!f.away)return;(rs[r]=rs[r]||[]).push(f);});
-  var last=(pp.last||{})[st.id]||0,full=null,part=null;
-  Object.keys(rs).map(Number).sort(function(a,b){return a-b;}).forEach(function(r){if(have[st.id+':'+r])return;if(!known&&r<=last)return;var all=rs[r],n=all.filter(ppRes).length;if(!n)return;if(n===all.length)full={sid:st.id,r:r,played:n,total:all.length};part={sid:st.id,r:r,played:n,total:all.length};});
+  var full=null,part=null;
+  Object.keys(rs).map(Number).sort(function(a,b){return a-b;}).forEach(function(r){if(have[st.id+':'+r])return;var all=rs[r],n=all.filter(ppRes).length;if(!n)return;if(n===all.length)full={sid:st.id,r:r,played:n,total:all.length};part={sid:st.id,r:r,played:n,total:all.length};});
   if(part)out.part.push(part);});
  return out;}
 function ppCanIssue(t){return !!(S.sess&&t&&t.cloud&&t.role!=='fol'&&ppEntitled());}
@@ -1768,10 +1772,15 @@ function ppMoves(t,rec){var out=[],nm=function(id){var m=team(t,id);return m?m.n
   if(pr.length)out.push({k:'prm',x:(pr.length===1?'صعد فريق ':'صعد الفريقان ').replace(pr.length>2?'الفريقان':'@@','الفرق')+pr.join('، ')+' إلى '+dv(m.upper)+' بعد موسم '+rec.season+' ناجح'});
   if(rl.length)out.push({k:'rel',x:(rl.length===1?'هبط فريق ':'هبط ')+(rl.length===2?'الفريقان ':rl.length>2?'الفرق ':'')+rl.join('، ')+' إلى '+dv(m.lower)});});
  return out;}
-function ppIssue(t,sid,r,auto){if(S.ppBusy)return;var st=TE.stageOf(t,sid);if(!st)return;t.pp=t.pp||{last:{},cov:[],ldr:{},types:{}};t.pp.last=t.pp.last||{};t.pp.cov=t.pp.cov||[];t.pp.ldr=t.pp.ldr||{};
+function ppIssue(t,sid,r,auto){var fail=function(m){S.ppBusy=false;S.ppErrMsg=m;S.msg=m;render();};
+ try{
+ if(S.ppBusy){fail('جاري إصدار الجريدة الآن، انتظر لحظة ثم حاول مرة أخرى.');return;}
+ S.ppErrMsg='';
+ var st=TE.stageOf(t,sid);if(!st){fail('تعذر إصدار الجريدة: لم أجد هذه الجولة في البطولة. أغلق البطولة وافتحها من جديد ثم حاول.');return;}
+ t.pp=t.pp||{last:{},cov:[],ldr:{},types:{}};t.pp.last=t.pp.last||{};t.pp.cov=t.pp.cov||[];t.pp.ldr=t.pp.ldr||{};
  var nm=function(id){var m=team(t,id);return m?m.name:'';};
  var abx=st.fixtures.filter(function(f){return f.ab&&f.home&&f.away&&ppR(f)<=r&&t.pp.cov.indexOf(f.id)<0;});
- var nw=st.fixtures.filter(function(f){return ppPl(f)&&t.pp.cov.indexOf(f.id)<0&&ppR(f)<=r;});if(!nw.length&&!abx.length){S.ppBusy=false;S.msg='لا يوجد جديد في الجولة '+r+' لإصداره: كل مبارياتها منشورة بالفعل في جريدة سابقة.';render();return;}
+ var nw=st.fixtures.filter(function(f){return ppPl(f)&&t.pp.cov.indexOf(f.id)<0&&ppR(f)<=r;});if(!nw.length&&!abx.length){fail('لا يمكن إصدار جريدة الجولة '+r+' من '+sname(st)+': كل مباريات هذه الجولة منشورة بالفعل في عدد سابق، ولا توجد مباريات ملغاة جديدة. أصدر جولة أخرى أو سجّل نتائج جولة جديدة.');return;}
  var rows=TE.stageRanking(t,st)||[];var ld=rows[0];var items=ppItems(t,st,r,nw,rows);
  var un=st.fixtures.filter(function(f){return ppR(f)<=r&&!ppRes(f)&&f.home&&f.away;});
  if(t.history&&t.history.length&&t.pp.seasonNews!==(t.season||1)){var lh=t.history[t.history.length-1],cn=nm(lh.champion);t.pp.seasonNews=(t.season||1);
@@ -1788,10 +1797,13 @@ function ppIssue(t,sid,r,auto){if(S.ppBusy)return;var st=TE.stageOf(t,sid);if(!s
  var nU=function(n,one,dual,few,many){return n===1?one:n===2?dual:(n>=3&&n<=10?n+' '+few:n+' '+many);};
  var abTxt=abn?(abn===1?'أُلغيت مباراة واحدة':abn===2?'أُلغيت مباراتان':'أُلغيت '+abn+' مباريات'):'';
  items.push({k:'sub',x:'تسليم الجولة '+r+': '+(remN>0?('سُجلت '+nU(pl,'نتيجة واحدة','نتيجتان','نتائج','نتيجة')+' من '+nU(tot.length,'مباراة واحدة','مباراتين','مباريات','مباراة')+(abTxt?'، و'+abTxt:'')+'، وبقيت '+nU(remN,'مباراة واحدة','مباراتان','مباريات','مباراة')+' بلا نتيجة'):('اكتملت نتائج الجولة ('+nU(tot.length-abn,'مباراة واحدة','مباراتان','مباريات','مباراة')+')'+(abTxt?' و'+abTxt:'')))});
- S.ppBusy=true;
- tok().then(function(tk){return sbFetch('/rest/v1/news','POST',{tournament_id:t.cloud.id,title:ttl,body:'',paper_key:sid+':'+r,paper_no:r,stage_id:sid,items:items,tbl:tbl,stats:{played:pl,total:tot.length-abn,ab:abn}},tk);})
- .then(function(){nw.concat(abx).forEach(function(f){t.pp.cov.push(f.id);});t.pp.last[sid]=r;rows.filter(function(x){return x.rank===1;}).forEach(function(x){t.pp.ldr[ppLk(sid,x)]=x.id;});t.pp.types=t.pp.types||{};var ty=(t.pp.types[sid]=t.pp.types[sid]||[]);ty.push(items.map(function(x){return x.k;}));if(ty.length>2)ty.shift();save();return ppAdopt(t,sid+':'+r).then(function(){return ppTrim(t,sid);});})
- .then(function(){S.ppBusy=false;S.msg='تم إصدار جريدة الجولة '+r;if(S.view==='news'){S.nwTried=false;}render();},function(e){S.ppBusy=false;S.msg=ppErr(e);render();});}
+ S.ppBusy=true;render();
+ var job=tok().then(function(tk){return sbFetch('/rest/v1/news','POST',{tournament_id:t.cloud.id,title:ttl,body:'',paper_key:sid+':'+r,paper_no:r,stage_id:sid,items:items,tbl:tbl,stats:{played:pl,total:tot.length-abn,ab:abn}},tk);})
+ .then(function(){nw.concat(abx).forEach(function(f){t.pp.cov.push(f.id);});t.pp.last[sid]=r;rows.filter(function(x){return x.rank===1;}).forEach(function(x){t.pp.ldr[ppLk(sid,x)]=x.id;});t.pp.types=t.pp.types||{};var ty=(t.pp.types[sid]=t.pp.types[sid]||[]);ty.push(items.map(function(x){return x.k;}));if(ty.length>2)ty.shift();save();})
+ .then(function(){return ppAdopt(t,sid+':'+r).then(function(){return ppTrim(t,sid);});});
+ ppWait(job,'إصدار الجريدة').then(function(){S.ppBusy=false;S.ppErrMsg='';S.msg='تم إصدار جريدة الجولة '+r;if(S.view==='news'){S.nwTried=false;}render();},function(e){var m=String((e&&e.message)||'');if(m.indexOf('timeout:')===0){fail('لم يرد الخادم على طلب إصدار الجريدة خلال 25 ثانية، فتم إلغاء المحاولة. تحقق من الشبكة ثم أعد المحاولة.');}else{fail(ppErr(e));}});
+ }catch(e){S.ppBusy=false;S.ppErrMsg='تعذر إصدار الجريدة بسبب خطأ غير متوقع: '+(e&&e.message?e.message:'خطأ غير معروف')+' — أعد المحاولة، وإن تكرر أبلغني بهذه الرسالة.';S.msg=S.ppErrMsg;try{render();}catch(_e){}}
+}
 function ppTrim(t,sid){return tok().then(function(tk){return sbFetch('/rest/v1/news?select=id&tournament_id=eq.'+encodeURIComponent(t.cloud.id)+'&paper_key=not.is.null&order=published_at.desc&limit=50','GET',null,tk).then(function(l){var old=(l||[]).slice(3);return old.reduce(function(p,x){return p.then(function(){return ppDelete(x.id);});},Promise.resolve());});}).catch(function(){});}
 function ppRows(rows){return rows.map(function(r){return '<tr><td><span class="rkc">'+esc(String(r[0]))+'</span></td><td class="pn">'+esc(r[1])+'</td><td>'+esc(String(r[2]))+'</td><td>'+(r[3]>0?'+':'')+esc(String(r[3]))+'</td><td><b>'+esc(String(r[4]))+'</b></td></tr>';}).join('');}
 function ppTable(p){var tb=p.tbl||[],hd='<thead><tr><th></th><th></th><th>لع</th><th>'+AR.gd+'</th><th>'+AR.pts+'</th></tr></thead>';
@@ -2019,7 +2031,8 @@ document.addEventListener('click',function(e){
  else if(a==='syncretry'){S.list.forEach(function(x){delete x.syncErr;});syncAll();}
  else if(a==='nwnew'){S.sheet='news';S.nwd={t:'',b:'',img:null,aud:null,pid:el.getAttribute('data-pid')||ppLatest()};}
  else if(a==='tnews'){S.view='news';S.nwTried=false;S.nwErr='';S.news=null;S.nwFor=null;S.nwDel=null;S.sheet=null;}
- else if(a==='ppnow'){var pi=ppInfo(T()).part[0];if(pi)ppIssue(T(),pi.sid,pi.r,false);}
+ else if(a==='ppnow'){var pi=ppInfo(T()).part[0];if(pi)ppIssue(T(),pi.sid,pi.r,false);else{S.ppErrMsg='لا توجد جولة جاهزة للإصدار الآن: لم أجد أي جولة فيها نتائج غير منشورة في جريدة. سجّل نتائج جولة أولا ثم عد.';render();}}
+ else if(a==='pphide'){S.ppErrMsg='';render();}
  else if(a==='ppedit'){var pe=(S.news||[]).find(function(x){return x.id===el.getAttribute('data-id');}),pj=parseInt(el.getAttribute('data-i'),10);if(pe&&pe.items&&pe.items[pj]){S.ppE={id:pe.id,i:pj,x:pe.items[pj].x,b:pe.items[pj].b||'',oimg:pe.items[pj].img||null,oaud:pe.items[pj].aud||null,ovid:pe.items[pj].vid||null,vid:null,rmv:false,img:null,aud:null,rmi:false,rma:false};S.sheet='ppe';}}
  else if(a==='ppsave'){var E2=S.ppE,pe2=(S.news||[]).find(function(x){return x.id===(E2||{}).id;});var tx=val('ppe-h').trim();if(pe2&&E2&&tx&&!S.nwBusy){S.nwBusy=true;var old=pe2.items[E2.i]||{},ni=Object.assign({},old,{x:tx.slice(0,120),b:val('ppe-t').trim().slice(0,500)}),jobs=Promise.resolve(),ch=[];if((old.x||'')!==ni.x)ch.push('العنوان');if((old.b||'')!==(ni.b||''))ch.push('النص');if(E2.img)ch.push(old.img?'استُبدلت الصورة':'أُضيفت صورة');else if(E2.rmi&&old.img)ch.push('حُذفت الصورة');if(E2.aud)ch.push(old.aud?'استُبدل التسجيل':'أُضيف تسجيل');else if(E2.rma&&old.aud)ch.push('حُذف التسجيل');if(E2.vid)ch.push('أُضيف فيديو');else if(E2.rmv&&old.vid)ch.push('حُذف الفيديو');
   if(E2.img){jobs=jobs.then(function(){return nwUp(E2.img.blob,'image/jpeg');}).then(function(u){nwRmFile(old.img);ni.img=u;});}else if(E2.rmi){jobs=jobs.then(function(){nwRmFile(old.img);delete ni.img;});}
