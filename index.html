@@ -713,7 +713,8 @@
  var A=window.AndroidApp;
  var qs=location.search||'';
  var mig=/[?&]mig=1/.test(qs), off=/[?&]offline=1/.test(qs);
- window.__mirr=function(){try{if(!A||typeof A.kvSet!=='function')return;var d={};for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i);d[k]=localStorage.getItem(k);}A.kvSet('net_dump',JSON.stringify(d));}catch(e){}};
+ var dirty=false;
+ window.__mirr=function(){try{if(!A||typeof A.kvSet!=='function')return;var d={};for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i);d[k]=localStorage.getItem(k);}A.kvSet('net_dump',JSON.stringify(d));if(dirty)A.kvSet('offline_dirty','1');}catch(e){}};
  if(mig){
    try{var d={};for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i);d[k]=localStorage.getItem(k);}
      A.kvSet('file_dump',JSON.stringify(d));A.kvSet('dumped','1');}catch(e){}
@@ -723,13 +724,23 @@
  }
  if(A&&typeof A.bootOk==='function')A.bootOk();
  if(!A||typeof A.kvGet!=='function')return;
- var d2=off?A.kvGet('net_dump'):A.kvGet('file_dump');
- if(d2){try{var o=JSON.parse(d2),n=0;for(var k in o){if(localStorage.getItem(k)===null){localStorage.setItem(k,o[k]);n++;}}
-   if(!off){try{A.kvSet('seed_n',String(n));A.kvSet('file_dump','');}catch(e){}}}catch(e){}}
+ if(off){dirty=true;
+   var dn=A.kvGet('net_dump');
+   if(dn){try{var o=JSON.parse(dn);for(var k in o){if(localStorage.getItem(k)===null)localStorage.setItem(k,o[k]);}}catch(e){}}
+ }else{
+   var df=A.kvGet('file_dump');
+   if(df){try{var o=JSON.parse(df),n=0;for(var k in o){if(localStorage.getItem(k)===null){localStorage.setItem(k,o[k]);n++;}}
+     try{A.kvSet('seed_n',String(n));A.kvSet('file_dump','');}catch(e){}}catch(e){}}
+   if(A.kvGet('offline_dirty')==='1'){
+     var dm=A.kvGet('net_dump');
+     if(dm){try{var o=JSON.parse(dm);for(var k in o){localStorage.setItem(k,o[k]);}
+       try{A.kvSet('offline_dirty','');A.kvSet('offline_merged','1');}catch(e){}}catch(e){}}
+   }
+ }
  if(off){
    var b=document.createElement('div');b.setAttribute('dir','rtl');
    b.style.cssText='position:fixed;bottom:0;left:0;right:0;z-index:99999;background:#8a5a00;color:#fff;font:13px/1.5 Tahoma,Arial,sans-serif;padding:8px 12px;text-align:center';
-   b.textContent='وضع بدون اتصال: هذه نسخة محفوظة من بياناتك. سيُحدَّث التطبيق تلقائيا عند عودة الشبكة.';
+   b.textContent='وضع بدون اتصال: هذه آخر نسخة محفوظة، وتعديلاتك هنا ستُنقل للتطبيق عند عودة الشبكة.';
    var put=function(){try{document.body.appendChild(b);}catch(e){}};
    if(document.body)put();else document.addEventListener('DOMContentLoaded',put);
  }else{setTimeout(function(){if(window.__mirr)window.__mirr();},2500);}
