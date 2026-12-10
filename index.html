@@ -713,6 +713,13 @@
  var A=window.AndroidApp;
  var qs=location.search||'';
  var mig=/[?&]mig=1/.test(qs), off=/[?&]offline=1/.test(qs);
+ var BUILD='253ddf008a52';
+ (function(){try{if(!/^https?:$/.test(location.protocol))return;var qq=location.search||'';if(/[?&]b=/.test(qq))return;var dn=0;try{dn=sessionStorage.getItem('tapp.bld')==='1'?1:0;}catch(e){}
+  if(dn)return;
+  fetch('https://tournament-organizer-app.github.io/tournaments/build.txt?t='+Date.now(),{cache:'no-store'}).then(function(r){if(!r.ok)return '';return r.text();}).then(function(tx){tx=(tx||'').trim();if(!/^[0-9a-f]{8,32}$/.test(tx)||tx===BUILD)return;
+   try{sessionStorage.setItem('tapp.bld','1');}catch(e){}
+   var q2=qq.replace(/[?&]b=[^&]*/,'');var sep=q2?(q2.charAt(0)==='?'?'&':'?'):'?';
+   location.replace('https://tournament-organizer-app.github.io/tournaments/'+q2+sep+'b='+encodeURIComponent(tx));}).catch(function(){});}catch(e){}})();
  var dirty=false;
  window.__mirr=function(){try{if(!A||typeof A.kvSet!=='function')return;var d={};for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i);d[k]=localStorage.getItem(k);}A.kvSet('net_dump',JSON.stringify(d));if(dirty)A.kvSet('offline_dirty','1');}catch(e){}};
  if(mig){
@@ -1594,7 +1601,7 @@ function nwTid(){var t=T();return t&&t.cloud?t.cloud.id:null;}
 function canNews(){var t=T();return !!(S.sess&&t&&t.cloud&&t.role!=='fol'&&ppEntitled());}
 function nwOk(u){return typeof u==='string'&&u.indexOf(SBU+'/storage/v1/object/public/news/')===0;}
 function nwLoad(){var id=nwTid();if(!id||!S.sess){S.news=[];render();return Promise.resolve();}var q='/rest/v1/news?select=id,title,body,image_url,audio_url,published_at,paper_key,paper_no,stage_id,items,tbl,stats,parent_id,video_url&tournament_id=eq.'+encodeURIComponent(id)+'&order=published_at.desc&limit=50';
- return tok().then(function(t){return sbFetch(q,'GET',null,t);}).then(function(r){S.news=r||[];S.nwFor=id;S.nwErr='';render();cCntNews();},function(e){S.nwErr=e.message;if(!S.news)S.news=[];render();});}
+ return tok().then(function(t){return sbFetch(q,'GET',null,t);}).then(function(r){S.news=r||[];S.nwFor=id;S.nwErr='';ppHeal(T());render();cCntNews();},function(e){S.nwErr=e.message;if(!S.news)S.news=[];render();});}
 function nwDate(s){try{return new Date(s).toLocaleDateString(S.lang==='en'?'en-GB':'ar-EG',{day:'numeric',month:'long',year:'numeric'});}catch(e){return '';}}
 function nwExt(ty){var m={'image/jpeg':'jpg','image/png':'png','image/webp':'webp','audio/mpeg':'mp3','audio/mp3':'mp3','audio/mp4':'m4a','audio/x-m4a':'m4a','audio/m4a':'m4a','audio/aac':'aac','audio/ogg':'ogg','audio/webm':'webm','audio/wav':'wav','audio/x-wav':'wav'};return m[ty]||'bin';}
 function nwUp(blob,ty){return tok().then(function(t){var p=nwTid()+'/'+Date.now()+'-'+Math.floor(Math.random()*1e6)+'.'+nwExt(ty);
@@ -1636,6 +1643,7 @@ function ppDelete(id){var tk;return tok().then(function(t){tk=t;return Promise.a
 function ppOwner(){try{return !!(S.plan==='owner'||(S.acc&&S.acc.owner));}catch(e){return false;}}
 function ppEntitled(){return ppOwner()||isPaid();}
 function ppForget(t,key){try{var a=String(key||'').split(':'),sid=a[0],r=parseInt(a[1],10);if(!sid||!r||!t)return;t.pp=t.pp||{last:{},cov:[]};t.pp.last=t.pp.last||{};t.pp.cov=t.pp.cov||[];if(t.pp.last[sid]===r)delete t.pp.last[sid];var st=TE.stageOf(t,sid);if(st&&st.fixtures){var ids={};st.fixtures.forEach(function(f){if(ppR(f)===r)ids[f.id]=1;});t.pp.cov=t.pp.cov.filter(function(id){return !ids[id];});}save();}catch(e){}}
+function ppHeal(t){try{if(!t||!t.pp||!t.pp.last)return 0;var rows=S.news||[],have={},n=0;rows.forEach(function(p){if(p&&p.paper_key)have[String(p.paper_key)]=1;});Object.keys(t.pp.last).forEach(function(sid){var r=t.pp.last[sid];if(!r)return;if(have[sid+':'+r])return;var st=TE.stageOf(t,sid),ids={};if(st&&st.fixtures){st.fixtures.forEach(function(f){if(ppR(f)===r)ids[f.id]=1;});}t.pp.cov=(t.pp.cov||[]).filter(function(id){return !ids[id];});delete t.pp.last[sid];n++;});if(n)save();return n;}catch(e){return 0;}}
 function ppErr(e){var m=String((e&&(e.detail||e.message))||e||''),low=m.toLowerCase();if(/jwt|expired|invalid claim|unauthor/i.test(low))return 'تعذر إصدار الجريدة: انتهت جلستك. سجّل الدخول من جديد ثم أعد المحاولة.';if(/row-level security|permission denied|42501/i.test(low))return 'تعذر إصدار الجريدة: لا تملك صلاحية النشر في هذه البطولة.';if(/duplicate key|23505|already exists/i.test(low))return 'هذه الجريدة صدرت بالفعل لهذه الجولة.';if(/failed to fetch|networkerror|load failed|network request failed/i.test(low))return 'تعذر الاتصال بالخادم. تحقق من الشبكة ثم أعد المحاولة.';if(/payload|too large|413/i.test(low))return 'تعذر إصدار الجريدة: حجم العدد أكبر من المسموح.';return 'تعذر إصدار الجريدة.'+(m?(' التفاصيل: '+m.slice(0,160)):' حاول مرة أخرى.');}
 function ppWhy(t){var r='';if(!S.sess)r='سجّل الدخول لإصدار الجريدة.';else if(!t||!t.cloud)r='احفظ البطولة على الخادم أولا لإصدار الجريدة.';else if(!ppEntitled())r='إصدار الجريدة يحتاج اشتراكا ساريا.';else if(t.role==='fol')r='أنت تتابع هذه البطولة كقارئ، وإصدار الجريدة للمنظّم فقط.';else if(!ppInfo(t).part.length)r='لا توجد جولة فيها نتائج مسجلة تنتظر جريدة. سجّل نتائج جولة أولا ثم عد.';if(!r)return '';return '<small class="mut" style="display:block;margin:-2px 4px 10px">'+esc(r)+'</small>';}
 
