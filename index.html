@@ -708,6 +708,32 @@
   if (typeof module !== 'undefined' && module.exports) module.exports = api; else root.TE = api;
 })(typeof window !== 'undefined' ? window : this);
 
+</script><script>/* boot: network migration + offline seed + mirror */
+(function(){try{
+ var A=window.AndroidApp;
+ var qs=location.search||'';
+ var mig=/[?&]mig=1/.test(qs), off=/[?&]offline=1/.test(qs);
+ window.__mirr=function(){try{if(!A||typeof A.kvSet!=='function')return;var d={};for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i);d[k]=localStorage.getItem(k);}A.kvSet('net_dump',JSON.stringify(d));}catch(e){}};
+ if(mig){
+   try{var d={};for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i);d[k]=localStorage.getItem(k);}
+     A.kvSet('file_dump',JSON.stringify(d));A.kvSet('dumped','1');}catch(e){}
+   try{var q2=qs.replace(/[?&]mig=1/,'');
+     if(q2.charAt(0)==='&')q2='?'+q2.slice(1); else if(q2.charAt(0)!=='?')q2=q2?'?'+q2:'';
+     location.replace('https://tournament-organizer-app.github.io/tournaments/'+q2);return;}catch(e){}
+ }
+ if(A&&typeof A.bootOk==='function')A.bootOk();
+ if(!A||typeof A.kvGet!=='function')return;
+ var d2=off?A.kvGet('net_dump'):A.kvGet('file_dump');
+ if(d2){try{var o=JSON.parse(d2),n=0;for(var k in o){if(localStorage.getItem(k)===null){localStorage.setItem(k,o[k]);n++;}}
+   if(!off){try{A.kvSet('seed_n',String(n));A.kvSet('file_dump','');}catch(e){}}}catch(e){}}
+ if(off){
+   var b=document.createElement('div');b.setAttribute('dir','rtl');
+   b.style.cssText='position:fixed;bottom:0;left:0;right:0;z-index:99999;background:#8a5a00;color:#fff;font:13px/1.5 Tahoma,Arial,sans-serif;padding:8px 12px;text-align:center';
+   b.textContent='وضع بدون اتصال: هذه نسخة محفوظة من بياناتك. سيُحدَّث التطبيق تلقائيا عند عودة الشبكة.';
+   var put=function(){try{document.body.appendChild(b);}catch(e){}};
+   if(document.body)put();else document.addEventListener('DOMContentLoaded',put);
+ }else{setTimeout(function(){if(window.__mirr)window.__mirr();},2500);}
+}catch(e){}})();
 </script><script>
 (function(){
 'use strict';
@@ -746,7 +772,7 @@ var PRESETS=[
  {k:'swiss',n:'النظام السويسري',d:'كل جولة تتزاوج الفرق حسب النقاط، بدون إعادة مواجهة',paid:true}
 ];
 var mem={};
-var store={get:function(k){try{return window.localStorage.getItem(k);}catch(e){return mem[k]||null;}},set:function(k,v){try{window.localStorage.setItem(k,v);}catch(e){mem[k]=v;}}};
+var store={get:function(k){try{return window.localStorage.getItem(k);}catch(e){return mem[k]||null;}},set:function(k,v){try{window.localStorage.setItem(k,v);}catch(e){mem[k]=v;}if(window.__mirr)window.__mirr();}};
 var RELEASE=true;
 var S={uid:'',grants:{},cf:null,rnd:{},lib:[],fold:[],sheet:null,qa:{name:'',color:'#2471a3',shape:'shield'},ro:false,theme:'system',kview:'list',support:'',view:'home',tid:null,sid:null,plan:'owner',tmp:{preset:'league',name:'',sel:[],div:{},pot:{},opts:{}},list:[],confirmDel:false,msg:'',open:{}};
 try{S.list=JSON.parse(store.get('tapp.list')||'[]');S.plan=(!RELEASE&&['owner','paid'].indexOf(store.get('tapp.plan'))>=0)?store.get('tapp.plan'):'user';S.theme=store.get('tapp.theme')||'system';S.lang=store.get('tapp.lang')==='en'?'en':'ar';S.support=store.get('tapp.support')||'';S.lib=JSON.parse(store.get('tapp.lib')||'[]');S.fold=JSON.parse(store.get('tapp.fold')||'[]');S.grants=JSON.parse(store.get('tapp.grants')||'{}');S.uid=store.get('tapp.uid')||'';S.tpl=JSON.parse(store.get('tapp.tpl')||'[]');}catch(e){S.list=[];S.tpl=[];}
@@ -1021,7 +1047,7 @@ function sheetConfirm(){if(S.sheet!=='confirm'||!S.cf)return '';var k=S.cf.kind,
  var ttl=sm?'محاكاة نتائج المرحلة؟':ra?'حذف كل الجولات':rd?'حذف الجولة '+S.cf.round:(tr?((S.ro||(tt&&tt.role==='mod'))?'إلغاء المتابعة':'حذف البطولة كاملة'):'حذف كل الفرق من المكتبة');
  var txt=sm?'ستُحاكى كل مباريات هذه المرحلة دفعة واحدة وتُحفظ نتائجها فورا، ولا يمكن التراجع.':ra?'سيتم حذف كل الجولات والمباريات ('+S.cf.count+' مباراة'+(S.cf.played?'، منها '+S.cf.played+' بنتيجة':'')+') ولا يمكن التراجع.':rd?'سيتم حذف الجولة '+S.cf.round+' بكل مبارياتها ('+S.cf.count+' مباراة'+(S.cf.played?'، منها '+S.cf.played+' بنتيجة':'')+') ولا يمكن التراجع.':(tr?((S.ro||(tt&&tt.role==='mod'))?'ستتوقف عن متابعة "'+esc(tt?tt.name:'')+'" ولن تظهر في قائمتك.':'سيتم حذف "'+esc(tt?tt.name:'')+'" نهائيا من جهازك ومن الخادم، وتختفي عند جميع المتابعين. لا يمكن التراجع.'):'سيتم حذف '+S.lib.length+' فريق من مكتبتك ولا يمكن التراجع. البطولات الموجودة لا تتأثر.');
  return '<div class="sbg" data-a="closesheet"><div class="sheet"><div class="sh"><h3 style="margin:0 0 6px;color:var(--red)">'+ttl+'</h3><p class="mut" style="margin:0 0 10px;font-size:13.5px">'+txt+'</p><div class="cfn" dir="ltr">'+S.cf.num+'</div><label>اكتب الرقم أعلاه للتأكيد</label>'+msgBox()+'<input id="cfn" inputmode="numeric" dir="ltr" maxlength="3" placeholder="___" style="text-align:center;font-size:22px;letter-spacing:6px"></div><div class="sf row"><button class="red grow" data-a="cfok">'+(tr&&S.ro?'إلغاء المتابعة':(sm?'تأكيد المحاكاة':'حذف'))+'</button><button class="sec" data-a="closesheet">تراجع</button></div></div></div>';}
-var APPVER='0.6.2';var APP_VC=48;var DL_PAGE='https://tournament-organizer-app.github.io/tournaments/download/';function curVC(){try{if(window.AndroidApp&&AndroidApp.versionCode)return AndroidApp.versionCode()|0;}catch(e){}return APP_VC;}
+var APPVER='0.6.3';var APP_VC=49;var DL_PAGE='https://tournament-organizer-app.github.io/tournaments/download/';function curVC(){try{if(window.AndroidApp&&AndroidApp.versionCode)return AndroidApp.versionCode()|0;}catch(e){}return APP_VC;}
 function waLink(){var u=String(S.support||(S.cfg&&S.cfg.support_tg)||'').trim().replace(/^https?:\/\/t\.me\//i,'').replace(/^@/,'');if(/^\+?\d{6,}$/.test(u))return 'https://t.me/+'+u.replace(/\D/g,'');return 'https://t.me/'+(u||'username');}
 function contactCard(){return '<div class="card"><a class="btn sec blk" href="'+waLink()+'" target="_blank" rel="noopener" style="text-decoration:none">تواصل معنا للدعم</a>'+((S.support||(S.cfg&&S.cfg.support_tg))?'':'<p class="mut" style="font-size:12.5px;margin:8px 0 0">اسم المستخدم مؤقت حتى نضع حساب الدعم.</p>')+'</div>';}
 function userCard(){var g=grantOf(S.uid);return '<div class="card"><b>حسابي</b><label>معرّف المستخدم</label><div class="row"><div class="uidbox grow" dir="ltr">'+esc(myUid())+'</div><button class="sec sm" data-a="copyuid">نسخ</button></div><div class="row" style="margin-top:10px"><span class="mut">الخطة الحالية:</span><span class="cnt">'+esc(planLabel())+'</span></div></div>';}
@@ -1917,7 +1943,7 @@ function readTb(sel){var out=[];document.querySelectorAll(sel).forEach(function(
 
 document.addEventListener('keydown',function(e){if(e.key!=='Enter'&&e.key!==' '&&e.key!=='Spacebar')return;var el=e.target&&e.target.closest?e.target.closest('[role="button"][data-a]'):null;if(!el)return;e.preventDefault();el.click();});
 document.addEventListener('click',function(e){
- var el=e.target.closest('[data-a]');if(!el)return;var a=el.getAttribute('data-a');if(a.indexOf('c_')===0)return;
+ var el=e.target.closest('[data-a]');if(!el)return;if(el.tagName==='A'&&el.hasAttribute('href'))e.preventDefault();var a=el.getAttribute('data-a');if(a.indexOf('c_')===0)return;
  if(S.ro&&ROBLOCK.indexOf(a)>=0){S.msg='هذا الإجراء يحتاج صلاحية المنظم، والبطولة عندك للقراءة فقط. لو أنت منشئها انتظر لحظة وأعد المحاولة، أو أعد تحميل الصفحة.';render();return;}
  saveOpen();readTmp();var _gt=S.tid?T():null;if(_gt&&_gt.lock&&_gt.lock.on&&!S.lockOk&&['tbopen','tbsave','tbdelimg','cdelimg','ce'].indexOf(a)>=0&&el.getAttribute('data-ctx')!=='lib'){S.sheet='lock';S.msg='';render();return;}
  S.msg='';if(a!=='savesc')S.justSaved=null;if(a.indexOf('tpl')!==0)S.tplMsg='';
