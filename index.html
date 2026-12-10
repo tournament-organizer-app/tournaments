@@ -713,7 +713,7 @@
  var A=window.AndroidApp;
  var qs=location.search||'';
  var mig=/[?&]mig=1/.test(qs), off=/[?&]offline=1/.test(qs);
- var BUILD='40859888dc6a';
+ var BUILD='86505c0c3977';
  (function(){try{if(!/^https?:$/.test(location.protocol))return;var qq=location.search||'';if(/[?&]b=/.test(qq))return;var dn=0;try{dn=sessionStorage.getItem('tapp.bld')==='1'?1:0;}catch(e){}
   if(dn)return;
   fetch('https://tournament-organizer-app.github.io/tournaments/build.txt?t='+Date.now(),{cache:'no-store'}).then(function(r){if(!r.ok)return '';return r.text();}).then(function(tx){tx=(tx||'').trim();if(!/^[0-9a-f]{8,32}$/.test(tx)||tx===BUILD)return;
@@ -1629,7 +1629,7 @@ function viewNews(){
  h+=ad()+(S.nwPrev?'<div class="card"><b style="display:block;margin-bottom:8px">معاينة العدد</b><img src="'+S.nwPrev+'" alt="" style="width:100%;border-radius:12px;border:1px solid #e5e7eb"><div class="row" style="margin-top:10px"><button class="grow" data-a="nwimg">مشاركة</button><button class="sec" data-a="nwprevclose">إغلاق</button></div></div>':'');
  if(S.nwFor!==t.cloud.id&&!S.nwTried){S.news=null;}
  if(!S.nwTried){S.nwTried=true;setTimeout(nwLoad,0);}
- h+='<div class="row" style="margin-bottom:10px">'+(canNews()?'<button class="grow" data-a="nwnew">'+IC.plus+'خبر جديد</button>':'')+'<button class="sec" data-a="nwshare">تصدير العدد</button><button class="sec" data-a="nwref">تحديث</button></div>'+(canNews()&&ppInfo(t).part.length?'<div class="row" style="margin-bottom:10px"><button class="sec grow" data-a="ppnow"'+(S.ppBusy?' disabled aria-busy="true" style="opacity:.55;filter:grayscale(1)"':'')+'>'+(S.ppBusy?'جاري الإصدار...':'إصدار جريدة الجولة الآن')+'</button></div>'+(ppInfo(t).part[0].played<ppInfo(t).part[0].total?'<small class="mut" style="display:block;margin:-4px 4px 10px">جولة '+ppInfo(t).part[0].r+': لُعبت '+ppInfo(t).part[0].played+' من '+ppInfo(t).part[0].total+'. </small>':''):ppWhy(t));
+ h+='<div class="row" style="margin-bottom:10px">'+(canNews()?'<button class="grow" data-a="nwnew">'+IC.plus+'خبر جديد</button>':'')+'<button class="sec" data-a="nwref">تحديث</button></div>'+(canNews()&&ppInfo(t).part.length?'<div class="row" style="margin-bottom:10px"><button class="sec grow" data-a="ppnow"'+(S.ppBusy?' disabled aria-busy="true" style="opacity:.55;filter:grayscale(1)"':'')+'>'+(S.ppBusy?'جاري الإصدار...':'إصدار جريدة الجولة الآن')+'</button></div>'+(ppInfo(t).part[0].played<ppInfo(t).part[0].total?'<small class="mut" style="display:block;margin:-4px 4px 10px">جولة '+ppInfo(t).part[0].r+': لُعبت '+ppInfo(t).part[0].played+' من '+ppInfo(t).part[0].total+'. </small>':''):ppWhy(t));
  if(S.ppErrMsg)h+='<div class="card" style="border:1.5px solid #b23b3b;margin-bottom:10px"><b>تعذر إصدار الجريدة</b><div class="note">'+esc(S.ppErrMsg)+'</div><button class="sec blk" style="margin-top:8px" data-a="pphide">إخفاء</button></div>';
  if(S.news===null)h+='<div class="mut" style="text-align:center;padding:30px 0">جاري التحميل...</div>';
  else if(S.nwErr&&!S.news.length)h+='<div class="card" style="border:1.5px solid #b23b3b"><b>تعذر تحميل الأخبار</b><div class="note">'+esc(S.nwErr)+'</div><button class="sec blk" style="margin-top:10px" data-a="nwref">إعادة المحاولة</button></div>';
@@ -1639,7 +1639,7 @@ function viewNews(){
   var ids={};pps.forEach(function(p){ids[p.id]=1;});var orph=mn.filter(function(p){return !p.parent_id||!ids[p.parent_id];});
   if(orph.length)h+='<h3 style="margin:6px 4px 8px">أخبار المنظم</h3><small class="mut" style="display:block;margin:-4px 4px 8px">تنضم إلى أول جريدة تصدر.</small>'+orph.map(function(p){return nwPost(p,canNews());}).join('');
   h+=pps.map(function(p){return ppCard(p,canNews(),mn.filter(function(c){return c.parent_id===p.id;}));}).join('');}
- return h+'</div>'+sheetNews()+sheetPP()+sheetNWShare();}
+ return h+'</div>'+sheetNews()+sheetPP();}
 /* ============ Round papers (auto) ============ */
 S.ppBusy=false;S.ppE=null;
 function ppLatest(){var l=(S.news||[]).filter(function(p){return p.paper_key;}).sort(function(a,b){return String(b.published_at).localeCompare(String(a.published_at));})[0];return l?l.id:null;}
@@ -1961,8 +1961,6 @@ function drawNews(t){
  c.textAlign='center';c.fillStyle='#8a968f';c.font='20px '+FONT2;c.fillText('منظم البطولات',W2/2,H-36);
  return o.cv;
 }
-function sheetNWShare(){if(S.sheet!=='nwshare')return '';
- return '<div class="sbg" data-a="closesheet"><div class="sheet"><div class="sh"><h3 style="margin:0 0 6px">تصدير العدد</h3><p class="mut" style="margin:0 0 10px;font-size:13px">العدد يظهر جاهزا للمشاركة كما هو.</p></div><div class="sf" style="display:block"><button class="blk" data-a="nwimg" style="margin-bottom:10px">صورة جاهزة (JPG)</button><button class="sec blk" data-a="nwpdf">ملف PDF</button><small class="mut" style="display:block;margin-top:12px;line-height:1.7">بعدها تفتح قائمة المشاركة في الجوال وتختار التطبيق الذي تريد ثم تبعتها.</small></div></div></div>';}
 function render(){TE.setSeasonCap(isPaid()?0:5);try{var _wt=S.tid&&T();if(_wt)warmImgs(_wt);}catch(e){}
  var app=document.getElementById('app');
  S.ro=false;var v=S.intro?introView():(S.view==='home'?viewHome():S.view==='new'?viewNew():S.view==='lib'?viewLib():S.view==='me'?viewMe():S.view==='news'?viewNews():S.view==='teams'?viewTeams():S.view==='tpage'?viewTeamPage():S.view==='rnd'?viewRndEntry():(cView()||viewT()));
@@ -2045,7 +2043,7 @@ document.addEventListener('click',function(e){
  else if(a==='ppocd'){var OD=S.ppOC;if(!OD)return;var odP=(S.news||[]).find(function(x){return x.id===OD.id;});if(!odP)return;var odI=odP.items.slice(),odN=Object.assign({},odI[OD.i]);delete odN.oc;delete odN.oca;odI[OD.i]=odN;S.ppOC=null;ppPatch(odP.id,odI).then(function(){render();});}
  else if(a==='pprm'){var E=S.ppE;if(E){if(el.getAttribute('data-k')==='vid'){if(E.vid)E.vid=null;else E.rmv=true;}else if(el.getAttribute('data-k')==='img'){if(E.img)E.img=null;else E.rmi=true;}else{if(E.aud)E.aud=null;else E.rma=true;}}}
  else if(a==='nwback'){S.view='t';S.sheet=null;}
- else if(a==='nwshare'){S.sheet='nwshare';}
+
  else if(a==='nwimg'){var ncv=drawNews(t);if(ncv){S.nwPrev=ncv.toDataURL('image/jpeg',0.92);S.sheet=null;render();}}
  else if(a==='nwprevclose'){S.nwPrev=null;render();}
  else if(a==='nwref'){S.nwTried=false;S.nwErr='';}
