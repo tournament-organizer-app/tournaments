@@ -713,7 +713,7 @@
  var A=window.AndroidApp;
  var qs=location.search||'';
  var mig=/[?&]mig=1/.test(qs), off=/[?&]offline=1/.test(qs);
- var BUILD='253ddf008a52';
+ var BUILD='6863adb42017';
  (function(){try{if(!/^https?:$/.test(location.protocol))return;var qq=location.search||'';if(/[?&]b=/.test(qq))return;var dn=0;try{dn=sessionStorage.getItem('tapp.bld')==='1'?1:0;}catch(e){}
   if(dn)return;
   fetch('https://tournament-organizer-app.github.io/tournaments/build.txt?t='+Date.now(),{cache:'no-store'}).then(function(r){if(!r.ok)return '';return r.text();}).then(function(tx){tx=(tx||'').trim();if(!/^[0-9a-f]{8,32}$/.test(tx)||tx===BUILD)return;
@@ -1065,7 +1065,7 @@ function sheetConfirm(){if(S.sheet!=='confirm'||!S.cf)return '';var k=S.cf.kind,
  var ttl=sm?'محاكاة نتائج المرحلة؟':ra?'حذف كل الجولات':rd?'حذف الجولة '+S.cf.round:(tr?((S.ro||(tt&&tt.role==='mod'))?'إلغاء المتابعة':'حذف البطولة كاملة'):'حذف كل الفرق من المكتبة');
  var txt=sm?'ستُحاكى كل مباريات هذه المرحلة دفعة واحدة وتُحفظ نتائجها فورا، ولا يمكن التراجع.':ra?'سيتم حذف كل الجولات والمباريات ('+S.cf.count+' مباراة'+(S.cf.played?'، منها '+S.cf.played+' بنتيجة':'')+') ولا يمكن التراجع.':rd?'سيتم حذف الجولة '+S.cf.round+' بكل مبارياتها ('+S.cf.count+' مباراة'+(S.cf.played?'، منها '+S.cf.played+' بنتيجة':'')+') ولا يمكن التراجع.':(tr?((S.ro||(tt&&tt.role==='mod'))?'ستتوقف عن متابعة "'+esc(tt?tt.name:'')+'" ولن تظهر في قائمتك.':'سيتم حذف "'+esc(tt?tt.name:'')+'" نهائيا من جهازك ومن الخادم، وتختفي عند جميع المتابعين. لا يمكن التراجع.'):'سيتم حذف '+S.lib.length+' فريق من مكتبتك ولا يمكن التراجع. البطولات الموجودة لا تتأثر.');
  return '<div class="sbg" data-a="closesheet"><div class="sheet"><div class="sh"><h3 style="margin:0 0 6px;color:var(--red)">'+ttl+'</h3><p class="mut" style="margin:0 0 10px;font-size:13.5px">'+txt+'</p><div class="cfn" dir="ltr">'+S.cf.num+'</div><label>اكتب الرقم أعلاه للتأكيد</label>'+msgBox()+'<input id="cfn" inputmode="numeric" dir="ltr" maxlength="3" placeholder="___" style="text-align:center;font-size:22px;letter-spacing:6px"></div><div class="sf row"><button class="red grow" data-a="cfok">'+(tr&&S.ro?'إلغاء المتابعة':(sm?'تأكيد المحاكاة':'حذف'))+'</button><button class="sec" data-a="closesheet">تراجع</button></div></div></div>';}
-var APPVER='0.6.4';var APP_VC=50;var DL_PAGE='https://tournament-organizer-app.github.io/tournaments/download/';function curVC(){try{if(window.AndroidApp&&AndroidApp.versionCode)return AndroidApp.versionCode()|0;}catch(e){}return APP_VC;}
+var APPVER='0.6.5';var APP_VC=51;var DL_PAGE='https://tournament-organizer-app.github.io/tournaments/download/';function curVC(){try{if(window.AndroidApp&&AndroidApp.versionCode)return AndroidApp.versionCode()|0;}catch(e){}return APP_VC;}
 function waLink(){var u=String(S.support||(S.cfg&&S.cfg.support_tg)||'').trim().replace(/^https?:\/\/t\.me\//i,'').replace(/^@/,'');if(/^\+?\d{6,}$/.test(u))return 'https://t.me/+'+u.replace(/\D/g,'');return 'https://t.me/'+(u||'username');}
 function contactCard(){return '<div class="card"><a class="btn sec blk" href="'+waLink()+'" target="_blank" rel="noopener" style="text-decoration:none">تواصل معنا للدعم</a>'+((S.support||(S.cfg&&S.cfg.support_tg))?'':'<p class="mut" style="font-size:12.5px;margin:8px 0 0">اسم المستخدم مؤقت حتى نضع حساب الدعم.</p>')+'</div>';}
 function userCard(){var g=grantOf(S.uid);return '<div class="card"><b>حسابي</b><label>معرّف المستخدم</label><div class="row"><div class="uidbox grow" dir="ltr">'+esc(myUid())+'</div><button class="sec sm" data-a="copyuid">نسخ</button></div><div class="row" style="margin-top:10px"><span class="mut">الخطة الحالية:</span><span class="cnt">'+esc(planLabel())+'</span></div></div>';}
@@ -1754,11 +1754,12 @@ function ppR(f){return f.tie?1:(parseInt(f.round,10)||0);}
 function ppLk(sid,x){return sid+(x.group!=null?'g'+x.group:'');}
 function ppPl(f){return f&&f.hg!=null&&f.ag!=null&&f.hg!==''&&f.ag!=='';}
 function ppRes(f){return !!(f&&(f.ab||ppPl(f)));}
-function ppInfo(t){var out={full:[],part:[]};if(!t||!t.stages)return out;var pp=t.pp||{last:{}};
+function ppIssued(){var m={};if(S.news&&S.news.length)S.news.forEach(function(p){if(p&&p.paper_key)m[String(p.paper_key)]=1;});return m;}
+function ppInfo(t){var out={full:[],part:[]};if(!t||!t.stages)return out;var pp=t.pp||{last:{}},have=ppIssued(),known=!!(S.news&&S.nwFor);
  t.stages.forEach(function(st){if(['league','pots','swiss','groups','ko'].indexOf(st.type)<0||!st.fixtures||!st.fixtures.length)return;
   var rs={};st.fixtures.forEach(function(f){var r=ppR(f);if(!r||!f.home||!f.away)return;(rs[r]=rs[r]||[]).push(f);});
   var last=(pp.last||{})[st.id]||0,full=null,part=null;
-  Object.keys(rs).map(Number).sort(function(a,b){return a-b;}).forEach(function(r){if(r<=last)return;var all=rs[r],n=all.filter(ppRes).length;if(n===all.length)full={sid:st.id,r:r,played:n,total:all.length};if(n)part={sid:st.id,r:r,played:n,total:all.length};});
+  Object.keys(rs).map(Number).sort(function(a,b){return a-b;}).forEach(function(r){if(have[st.id+':'+r])return;if(!known&&r<=last)return;var all=rs[r],n=all.filter(ppRes).length;if(!n)return;if(n===all.length)full={sid:st.id,r:r,played:n,total:all.length};part={sid:st.id,r:r,played:n,total:all.length};});
   if(part)out.part.push(part);});
  return out;}
 function ppCanIssue(t){return !!(S.sess&&t&&t.cloud&&t.role!=='fol'&&ppEntitled());}
