@@ -713,7 +713,7 @@
  var A=window.AndroidApp;
  var qs=location.search||'';
  var mig=/[?&]mig=1/.test(qs), off=/[?&]offline=1/.test(qs);
- var BUILD='6aea6f02796c';
+ var BUILD='b55214516831';
  (function(){try{if(!/^https?:$/.test(location.protocol))return;var qq=location.search||'';if(/[?&]b=/.test(qq))return;var dn=0;try{dn=sessionStorage.getItem('tapp.bld')==='1'?1:0;}catch(e){}
   if(dn)return;
   fetch('https://tournament-organizer-app.github.io/tournaments/build.txt?t='+Date.now(),{cache:'no-store'}).then(function(r){if(!r.ok)return '';return r.text();}).then(function(tx){tx=(tx||'').trim();if(!/^[0-9a-f]{8,32}$/.test(tx)||tx===BUILD)return;
@@ -1064,7 +1064,7 @@ function sheetConfirm(){if(S.sheet!=='confirm'||!S.cf)return '';var k=S.cf.kind,
  var ttl=sm?'محاكاة نتائج المرحلة؟':ra?'حذف كل الجولات':rd?'حذف الجولة '+S.cf.round:(tr?((S.ro||(tt&&tt.role==='mod'))?'إلغاء المتابعة':'حذف البطولة كاملة'):'حذف كل الفرق من المكتبة');
  var txt=sm?'ستُحاكى كل مباريات هذه المرحلة دفعة واحدة وتُحفظ نتائجها فورا، ولا يمكن التراجع.':ra?'سيتم حذف كل الجولات والمباريات ('+S.cf.count+' مباراة'+(S.cf.played?'، منها '+S.cf.played+' بنتيجة':'')+') ولا يمكن التراجع.':rd?'سيتم حذف الجولة '+S.cf.round+' بكل مبارياتها ('+S.cf.count+' مباراة'+(S.cf.played?'، منها '+S.cf.played+' بنتيجة':'')+') ولا يمكن التراجع.':(tr?((S.ro||(tt&&tt.role==='mod'))?'ستتوقف عن متابعة "'+esc(tt?tt.name:'')+'" ولن تظهر في قائمتك.':'سيتم حذف "'+esc(tt?tt.name:'')+'" نهائيا من جهازك ومن الخادم، وتختفي عند جميع المتابعين. لا يمكن التراجع.'):'سيتم حذف '+S.lib.length+' فريق من مكتبتك ولا يمكن التراجع. البطولات الموجودة لا تتأثر.');
  return '<div class="sbg" data-a="closesheet"><div class="sheet"><div class="sh"><h3 style="margin:0 0 6px;color:var(--red)">'+ttl+'</h3><p class="mut" style="margin:0 0 10px;font-size:13.5px">'+txt+'</p><div class="cfn" dir="ltr">'+S.cf.num+'</div><label>اكتب الرقم أعلاه للتأكيد</label>'+msgBox()+'<input id="cfn" inputmode="numeric" dir="ltr" maxlength="3" placeholder="___" style="text-align:center;font-size:22px;letter-spacing:6px"></div><div class="sf row"><button class="red grow" data-a="cfok">'+(tr&&S.ro?'إلغاء المتابعة':(sm?'تأكيد المحاكاة':'حذف'))+'</button><button class="sec" data-a="closesheet">تراجع</button></div></div></div>';}
-var APPVER='0.7.0';var APP_VC=56;var DL_PAGE='https://tournament-organizer-app.github.io/tournaments/download/';function curVC(){try{if(window.AndroidApp&&AndroidApp.versionCode)return AndroidApp.versionCode()|0;}catch(e){}return APP_VC;}
+var APPVER='0.7.1';var APP_VC=57;var DL_PAGE='https://tournament-organizer-app.github.io/tournaments/download/';function curVC(){try{if(window.AndroidApp&&AndroidApp.versionCode)return AndroidApp.versionCode()|0;}catch(e){}return APP_VC;}
 function waLink(){var u=String(S.support||(S.cfg&&S.cfg.support_tg)||'').trim().replace(/^https?:\/\/t\.me\//i,'').replace(/^@/,'');if(/^\+?\d{6,}$/.test(u))return 'https://t.me/+'+u.replace(/\D/g,'');return 'https://t.me/'+(u||'username');}
 function contactCard(){return '<div class="card"><a class="btn sec blk" href="'+waLink()+'" target="_blank" rel="noopener" style="text-decoration:none">تواصل معنا للدعم</a>'+((S.support||(S.cfg&&S.cfg.support_tg))?'':'<p class="mut" style="font-size:12.5px;margin:8px 0 0">اسم المستخدم مؤقت حتى نضع حساب الدعم.</p>')+'</div>';}
 function userCard(){var g=grantOf(S.uid);return '<div class="card"><b>حسابي</b><label>معرّف المستخدم</label><div class="row"><div class="uidbox grow" dir="ltr">'+esc(myUid())+'</div><button class="sec sm" data-a="copyuid">نسخ</button></div><div class="row" style="margin-top:10px"><span class="mut">الخطة الحالية:</span><span class="cnt">'+esc(planLabel())+'</span></div></div>';}
@@ -1696,7 +1696,7 @@ function ppErr(e){var m=String((e&&(e.detail||e.message))||e||''),low=m.toLowerC
 function ppWhy(t){var r='';if(!S.sess)r='سجّل الدخول لإصدار الجريدة.';else if(!t||!t.cloud)r='احفظ البطولة على الخادم أولا لإصدار الجريدة.';else if(!ppEntitled())r='إصدار الجريدة يحتاج اشتراكا ساريا.';else if(t.role==='fol')r='أنت تتابع هذه البطولة كقارئ، وإصدار الجريدة للمنظّم فقط.';else if(!ppInfo(t).part.length)r='لا توجد جولة فيها نتائج مسجلة تنتظر جريدة. سجّل نتائج جولة أولا ثم عد.';if(!r)return '';return '<small class="mut" style="display:block;margin:-2px 4px 10px">'+esc(r)+'</small>';}
 
 function ppAdopt(t,key){return tok().then(function(tk){return sbFetch('/rest/v1/news?select=id&tournament_id=eq.'+encodeURIComponent(t.cloud.id)+'&paper_key=eq.'+encodeURIComponent(key)+'&order=published_at.desc&limit=1','GET',null,tk).then(function(l){if(l&&l[0])return sbFetch('/rest/v1/news?tournament_id=eq.'+encodeURIComponent(t.cloud.id)+'&paper_key=is.null&parent_id=is.null','PATCH',{parent_id:l[0].id},tk);});}).catch(function(){});}
-(function(){var s=document.createElement('style');s.textContent='.npp{display:flex;gap:8px;align-items:flex-start;margin-top:10px}.npn{flex:1.15;min-width:0}.npt{flex:1;min-width:0;overflow-x:auto}.pph{display:flex;justify-content:space-between;align-items:baseline;gap:8px}.pph b{font-size:16px}.pit{border-top:1px solid var(--line);padding:8px 0;font-size:13.5px;line-height:1.7}.pit.qs{border-inline-start:4px solid #12a366;background:rgba(18,163,102,.12);padding:6px 8px;border-radius:8px}.pit.qc{border-inline-start:4px solid #e6b800;background:rgba(230,184,0,.14);padding:6px 8px;border-radius:8px}.pit.qd{border-inline-start:4px solid #e67e22;background:rgba(230,126,34,.13);padding:6px 8px;border-radius:8px}.pit.qf{border-inline-start:4px solid #8e44ad;background:rgba(142,68,173,.12);padding:6px 8px;border-radius:8px}.pit.qe{border-inline-start:4px solid #c0392b;background:rgba(192,57,43,.12);padding:6px 8px;border-radius:8px}.pit:first-child{border-top:0;padding-top:0}.ptag{display:inline-block;font-size:10.5px;background:var(--sf2);color:var(--mut);border-radius:6px;padding:1px 6px;margin-inline-start:4px}.ptb{width:100%;border-collapse:collapse;font-size:12px}.ptb th,.ptb td{padding:5px 2px;text-align:center}.ptb thead th{background:var(--sf2);color:var(--mut);font-weight:600;font-size:11px}.ptb tbody tr{border-top:1px solid var(--line)}.ptb td.pn{text-align:right;font-weight:600;max-width:70px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.ptb td.pw{color:var(--br);font-weight:800}';document.head.appendChild(s);})();
+(function(){var s=document.createElement('style');s.textContent='.npp{display:block;margin-top:10px}.pph{display:flex;justify-content:space-between;align-items:baseline;gap:8px}.pph b{font-size:17px}.pit{border-top:1px solid var(--line);padding:12px 0;font-size:13px;line-height:1.7}.pit:first-child{border-top:0;padding-top:2px}.pit .pk{display:block;font-size:10.5px;font-weight:800;color:var(--br);margin-bottom:4px}.pit .tx{display:block;font-weight:800;font-size:14px;line-height:1.55}.pit.lead .tx{font-size:17px;line-height:1.45}.pit p{margin:5px 0 0;font-size:12.8px;line-height:1.75}.pit.qs{border-inline-start:4px solid #12a366;background:rgba(18,163,102,.10);padding:8px 10px;border-radius:10px;margin-top:8px}.pit.qc{border-inline-start:4px solid #e6b800;background:rgba(230,184,0,.12);padding:8px 10px;border-radius:10px;margin-top:8px}.pit.qd{border-inline-start:4px solid #e67e22;background:rgba(230,126,34,.12);padding:8px 10px;border-radius:10px;margin-top:8px}.pit.qf{border-inline-start:4px solid #8e44ad;background:rgba(142,68,173,.10);padding:8px 10px;border-radius:10px;margin-top:8px}.pit.qe{border-inline-start:4px solid #c0392b;background:rgba(192,57,43,.10);padding:8px 10px;border-radius:10px;margin-top:8px}.pit .ocm{margin-top:8px;border-inline-start:3px solid var(--br);padding:2px 8px;font-size:12px;color:var(--mut)}.pit .edl{font-size:10.5px;color:var(--mut);margin-top:6px}.ptag{display:inline-block;font-size:10.5px;background:var(--sf2);color:var(--mut);border-radius:6px;padding:1px 6px;margin-top:6px}.acts{display:flex;gap:6px;margin-top:10px;padding:7px;border-radius:10px;background:var(--sf2);border:1px dashed var(--line)}.nfx{border:1px solid var(--line);border-radius:12px;padding:9px 11px;margin-top:8px;background:var(--sf2)}.nfxr{display:flex;align-items:center;justify-content:space-between;gap:8px}.nfxs{display:flex;align-items:center;gap:6px;min-width:0;font-weight:800;font-size:13px}.nfxx{color:var(--mut)}.nfxl{font-size:11.5px;color:var(--mut);margin-top:7px;border-top:1px dashed var(--line);padding-top:6px}.npt2{margin-top:14px;border-top:1px solid var(--line);padding-top:10px}.npt2 .tth{display:block;font-size:13px;font-weight:800;margin-bottom:6px}.ptb{width:100%;border-collapse:collapse;font-size:11px;table-layout:fixed}.ptb th{font-size:10px;color:var(--mut);font-weight:700;padding:0 1px 6px;text-align:center;white-space:nowrap}.ptb td{padding:5px 1px;text-align:center;border-top:1px solid var(--line);font-variant-numeric:tabular-nums;white-space:nowrap}.ptb th.pn,.ptb td.pn{text-align:start}.ptb td.pn{font-weight:800;overflow:hidden;text-overflow:ellipsis;padding-inline-start:3px}.ptb td.pw{color:var(--br);font-weight:800}';document.head.appendChild(s);})();
 var PTPL=[
  ['L','مصدر مقرّب: إدارة نادي {T} تعقد اجتماعا طارئا بعد نتيجة الجولة'],
  ['L','أنباء عن تفكير مدرب {T} في الاستقالة بعد النتيجة الأخيرة'],
@@ -1726,6 +1726,7 @@ HV.qe=['{T} يودع رسميا: خرج من المنافسة','{T} خارج ا�
 HV.cb=['عودة مدوية: {T} يصعد من المركز {W} إلى المركز {R}','{T} يقلب الطاولة ويصل إلى {Z} بعد معاناة','{T} ينهض من القاع ويدخل {Z}','قصة نجاح: {T} كان في المركز {W} والآن في المركز {R}','{T} يعود من بعيد: من المركز {W} إلى {Z}','{T} يصحو متأخرا ويقفز إلى {Z}','{T} يتسلق من المركز {W} إلى المركز {R} بعد بداية متعثرة'];
 HV.dd=['{T} يتراجع من التأهل المباشر إلى مراكز الملحق','{T} يفقد مقعده المباشر ويهبط إلى الملحق','سقوط مؤلم: {T} من المركز {W} إلى المركز {R}','{T} يخرج من دائرة التأهل المباشر','انهيار في المقدمة: {T} من المركز {W} إلى المركز {R}','{T} يتعثر ويضيع التأهل المباشر','{T} ينزل من القمة إلى الملحق بعد نتائج سيئة'];
 HV.fo=['{T} يخرج من مراكز الملحق إلى خارج المراكز المؤهلة','{T} يغادر مراكز الملحق: من المركز {W} إلى المركز {R}','خروج مفاجئ: {T} يودّع مراكز الملحق','{T} يسقط من الملحق ويصبح خارج المراكز','صدمة: {T} يخسر مكانه في الملحق ويهبط للمركز {R}','{T} ينهار ويخرج من مراكز الملحق','{T} يخرج من الملحق بعد سلسلة نتائج سيئة'];
+function ppPts(n){return n===1?'نقطة واحدة':n===2?'نقطتان':(n>=3&&n<=10?n+' نقاط':n+' نقطة');}
 function ppItems(t,st,r,nw,rows){var P=t.pp,nm=function(id){var m=team(t,id);return m?m.name:'';};var adj=(t.adjust||[]).filter(function(a){return a.stage===st.id;});
  var nwid={};nw.forEach(function(f){nwid[f.id]=1;});
  var isKO=st.type==='ko',isG=st.type==='groups',lgn=isG?'دور المجموعات':'الدوري';
@@ -1750,7 +1751,7 @@ function ppItems(t,st,r,nw,rows){var P=t.pp,nm=function(id){var m=team(t,id);ret
  var up=dec.filter(function(f){var a=pr[W(f)],b=pr[Lz(f)];return a&&b&&a.p>0&&b.p>0&&a.rank-b.rank>=3;}).sort(function(a,b){return (pr[W(b)].rank-pr[Lz(b)].rank)-(pr[W(a)].rank-pr[Lz(a)].rank);})[0];
  if(up)add('upset',88,hv(P,'up',{W:nm(W(up)),L:nm(Lz(up)),WR:pr[W(up)].rank,LR:pr[Lz(up)].rank,S:sc(up)},r),mf(up),W(up),'W',Lz(up));
  var ld=rows.filter(function(x){return x.rank===1;}).sort(function(a,b){return b.pts-a.pts;})[0],sec=ld&&rows.filter(function(x){return x.group===ld.group&&x.rank===2;})[0],lk=ld?ppLk(st.id,ld):'',gl=ld&&isG?' المجموعة '+String.fromCharCode(65+ld.group):'';
- if(ld&&ld.p>0){var ch=P.ldr[lk]&&P.ldr[lk]!==ld.id,first=!P.ldr[lk],gap=sec?ld.pts-sec.pts:0;add('lead',ch?96:first?60:54,hv(P,ch?'lc':first?'lf':'lk',{T:nm(ld.id),GL:isG?' في'+gl:'',R:' برصيد '+ld.pts+' '+(ld.pts>=3&&ld.pts<=10?'نقاط':'نقطة')+(sec&&gap>0?' وبفارق '+gap+' عن '+nm(sec.id):sec?' بفارق الأهداف عن '+nm(sec.id):'')},r),nm(ld.id)+' لعب '+ld.p+' وفاز في '+ld.w+' وتعادل في '+ld.d+' وخسر '+ld.l+(((team(t,ld.id)||{}).coach)?' تحت قيادة '+co(ld.id):'')+'.',ld.id,'W');}
+ if(ld&&ld.p>0){var ch=P.ldr[lk]&&P.ldr[lk]!==ld.id,first=!P.ldr[lk],gap=sec?ld.pts-sec.pts:0;add('lead',ch?96:first?60:54,hv(P,ch?'lc':first?'lf':'lk',{T:nm(ld.id),GL:isG?' في'+gl:'',R:' برصيد '+ppPts(ld.pts)+(sec&&gap>0?' وبفارق '+ppPts(gap)+' عن '+nm(sec.id):sec?' بفارق الأهداف عن '+nm(sec.id):'')},r),nm(ld.id)+' لعب '+ld.p+' وفاز في '+ld.w+' وتعادل في '+ld.d+' وخسر '+ld.l+(((team(t,ld.id)||{}).coach)?' تحت قيادة '+co(ld.id):'')+'.',ld.id,'W');}
  var at=rows.slice().sort(function(a,b){return b.gf-a.gf;})[0];if(at&&at.gf>0&&at.p>1)add('attack',50,hv(P,'at',{T:nm(at.id),LG:lgn,N:at.gf,U:at.gf>=3&&at.gf<=10?'أهداف':'هدفا',P:at.p},r),nm(at.id)+' سجل '+at.gf+' وأدخل مرماه '+at.ga+'.',at.id,'W');
  var df=rows.filter(function(x){return x.p>0;}).sort(function(a,b){return a.ga-b.ga;})[0];if(df&&df.p>1)add('defence',48,hv(P,df.ga===0?'de0':'de',{T:nm(df.id),LG:lgn,N:df.ga,U:df.ga>=3&&df.ga<=10?'أهداف':'هدفا',P:df.p},r),df.ga===0?nm(df.id)+' لم يستقبل أي هدف.':nm(df.id)+' لم يستقبل سوى '+df.ga+' من الأهداف.',df.id,'W');
  var cl=rows.map(function(x){var o=pr[x.id];return {id:x.id,up:o&&o.p>0?o.rank-x.rank:0};}).sort(function(a,b){return b.up-a.up;})[0];
@@ -1783,8 +1784,8 @@ function ppItems(t,st,r,nw,rows){var P=t.pp,nm=function(id){var m=team(t,id);ret
    rows.forEach(function(x){var kq=st.id+':'+x.id;if(P.qd[kq]||!x.p)return;var oth=rows.filter(function(y){return y.id!==x.id;});
     var could=oth.filter(function(y){return mxp(y)>=x.pts;}).length,above=oth.filter(function(y){return y.pts>mxp(x);}).length,left=rem[x.id]||0;
     var tl=left===0?' مع نهاية الدوري':left<=2?' قبل '+(left===1?'جولة':'جولتين')+' من النهاية':'';
-    if(could<zc.up)C.push({k:'qs'+x.id,kk:'qual',s:isLast?90:100,np:1,mark:kq,x:hv(P,'qs',{T:nm(x.id),TL:tl},r),f:'ضمن '+nm(x.id)+' مقعدا في المراكز الـ'+zc.up+' الأولى رياضيا برصيد '+x.pts+(x.pts>=3&&x.pts<=10?' نقاط':' نقطة')+'، حتى لو خسر كل مبارياته المتبقية.'+(((team(t,x.id)||{}).coach)?' بقيادة '+co(x.id)+'.':''),who:x.id,mode:'W'});
-    else if(above>=cut)C.push({k:'qe'+x.id,kk:'elim',s:isLast?90:100,np:1,mark:kq,x:hv(P,'qe',{T:nm(x.id),Z:zc.po?'الملحق':'التأهل'},r),f:'أقصى ما يصل إليه '+nm(x.id)+' هو '+mxp(x)+(mxp(x)>=3&&mxp(x)<=10?' نقاط':' نقطة')+'، وهناك '+above+(above>=3&&above<=10?' فرق':' فريقا')+' تفوقه بالفعل، فلا يمكنه بلوغ '+(zc.po?'الملحق':'التأهل')+'.'+(((team(t,x.id)||{}).coach)?' بقيادة '+co(x.id)+'.':''),who:x.id,mode:'L'});});}}
+    if(could<zc.up)C.push({k:'qs'+x.id,kk:'qual',s:isLast?90:100,np:1,mark:kq,x:hv(P,'qs',{T:nm(x.id),TL:tl},r),f:'ضمن '+nm(x.id)+' مقعدا في المراكز الـ'+zc.up+' الأولى رياضيا برصيد '+ppPts(x.pts)+'، حتى لو خسر كل مبارياته المتبقية.'+(((team(t,x.id)||{}).coach)?' بقيادة '+co(x.id)+'.':''),who:x.id,mode:'W'});
+    else if(above>=cut)C.push({k:'qe'+x.id,kk:'elim',s:isLast?90:100,np:1,mark:kq,x:hv(P,'qe',{T:nm(x.id),Z:zc.po?'الملحق':'التأهل'},r),f:'أقصى ما يصل إليه '+nm(x.id)+' هو '+ppPts(mxp(x))+'، وهناك '+above+(above>=3&&above<=10?' فرق':' فريقا')+' تفوقه بالفعل، فلا يمكنه بلوغ '+(zc.po?'الملحق':'التأهل')+'.'+(((team(t,x.id)||{}).coach)?' بقيادة '+co(x.id)+'.':''),who:x.id,mode:'L'});});}}
  var lo=dec.length?Lz(bw):(nw[0]&&nw[0].home),wi=dec.length?W(bw):(nw[0]&&nw[0].away);
  var t1=ppTpl(t,lo,r,'L'),t2=ppTpl(t,wi,r,'W'),t3=ppTpl(t,dec.length?Lz(dec[dec.length-1]):wi,r+1,'L');
  add('gen',8,["الجماهير تترقب المباراة القادمة بشغف", "كل العيون على الجولة القادمة، من يشعلها؟", "الجدول لا يهدأ: ماذا تخبئ الجولة القادمة؟", "الصراع يشتد والجولة القادمة قد تقلب كل شيء", "من سيصمد في الجولة القادمة؟ الأعصاب مشدودة"][(r*7+nw.length)%5],'');
@@ -1836,15 +1837,29 @@ function ppIssue(t,sid,r,auto){var fail=function(m){S.ppBusy=false;S.ppErrMsg=m;
   items.unshift({k:'hof',x:'انضمام '+cn+' إلى قاعة الشرف بعد تتويجه بلقب الموسم '+lh.season});
   items.unshift({k:'ns',x:'انطلاق الموسم '+(t.season||1)+' وسط تطلعات الجميع لانتزاع اللقب من '+cn});}
  if(un.length)items.push({k:'pst',x:(un.length===1?'تأجلت مباراة ':'تأجلت مباريات ')+un.slice(0,4).map(function(f){return nm(f.home)+' ضد '+nm(f.away);}).join('، ')+(un.length>4?' و'+(un.length-4)+' مباريات أخرى':'')+' إلى موعد يُحدد لاحقا'});
- if(abx.length)items.push({k:'pst',x:(abx.length===1?'أُلغيت مباراة ':'أُلغيت مباريات ')+abx.slice(0,4).map(function(f){return nm(f.home)+' ضد '+nm(f.away);}).join('، ')+(abx.length>4?' و'+(abx.length-4)+' مباريات أخرى':'')+'، وتُحسب للفريقين بلا نقاط ولا أهداف'});
+ 
  var tbl;if(st.type==='ko')tbl={k:'ko',rows:(st.ties||[]).map(function(x){var tr=TE.tieResult(t,st,x);return [nm(x.a),nm(x.b),tr.done?tr.ga:null,tr.done?tr.gb:null,tr.winner?nm(tr.winner):''];})};
- else if(st.type==='groups')tbl={k:'grp',g:(st.groupsList||[]).map(function(g,gi){return {n:String.fromCharCode(65+gi),rows:rows.filter(function(x){return x.group===gi;}).map(function(x){return [x.rank,nm(x.id),x.p,x.gd,x.pts];})};})};
- else tbl=rows.map(function(x){return [x.rank,nm(x.id),x.p,x.gd,x.pts];});
+ else if(st.type==='groups')tbl={k:'grp',g:(st.groupsList||[]).map(function(g,gi){return {n:String.fromCharCode(65+gi),rows:rows.filter(function(x){return x.group===gi;}).map(function(x){return [x.rank,nm(x.id),x.p,x.w,x.d,x.l,x.gd,x.pts];})};})};
+ else tbl=rows.map(function(x){return [x.rank,nm(x.id),x.p,x.w,x.d,x.l,x.gd,x.pts];});
+ try{var nxr=st.fixtures.filter(function(f){return ppR(f)===r+1&&f.home&&f.away;});
+  if(nxr.length){var rk={};(rows||[]).forEach(function(x){rk[x.id]=x.rank;});
+   nxr.sort(function(a,b){return Math.min(rk[a.home]||99,rk[a.away]||99)-Math.min(rk[b.home]||99,rk[b.away]||99);});
+   var pick=[],usd={};
+   nxr.forEach(function(f){if(pick.length>=2)return;if(usd[f.home]||usd[f.away])return;pick.push(f);usd[f.home]=1;usd[f.away]=1;});
+   var nxv=pick.map(function(f){var lm=null;
+    st.fixtures.forEach(function(g){if(!ppPl(g)||g.ab)return;
+      if(g.home===f.home&&g.away===f.away){if(!lm||ppR(g)>ppR(lm))lm=g;}
+      else if(g.home===f.away&&g.away===f.home){if(!lm||ppR(g)>ppR(lm))lm=g;}});
+    var lt='أول لقاء بينهما هذا الموسم';
+    if(lm){var hs=lm.home===f.home?lm.hg:lm.ag,as=lm.home===f.home?lm.ag:lm.hg;
+      lt=(hs===as?'آخر لقاء: تعادل '+hs+'-'+as:'آخر لقاء: '+nm(f.home)+' '+hs+'-'+as+' '+nm(f.away))+' (الجولة '+ppR(lm)+')';}
+    return {hn:nm(f.home),hr:rk[f.home]||0,an:nm(f.away),ar:rk[f.away]||0,lt:lt};});
+   items.push({k:'next',x:'مواجهتان تفتحان الجولة '+(r+1),nx:nxv});}}catch(e){}
  var many=t.stages.filter(function(x){return x.type!=='ko'&&x.status!=='pending';}).length>1,ttl=st.type==='ko'?'جريدة '+sname(st):'جريدة الجولة '+r+(many||st.type==='groups'?' - '+sname(st):'');
  var tot=st.fixtures.filter(function(f){return ppR(f)===r;}),pl=tot.filter(ppPl).length,abn=tot.filter(function(f){return f.ab;}).length,remN=tot.length-pl-abn;
  var nU=function(n,one,dual,few,many){return n===1?one:n===2?dual:(n>=3&&n<=10?n+' '+few:n+' '+many);};
  var abTxt=abn?(abn===1?'أُلغيت مباراة واحدة':abn===2?'أُلغيت مباراتان':'أُلغيت '+abn+' مباريات'):'';
- items.push({k:'sub',x:'تسليم الجولة '+r+': '+(remN>0?('سُجلت '+nU(pl,'نتيجة واحدة','نتيجتان','نتائج','نتيجة')+' من '+nU(tot.length,'مباراة واحدة','مباراتين','مباريات','مباراة')+(abTxt?'، و'+abTxt:'')+'، وبقيت '+nU(remN,'مباراة واحدة','مباراتان','مباريات','مباراة')+' بلا نتيجة'):('اكتملت نتائج الجولة ('+nU(tot.length-abn,'مباراة واحدة','مباراتان','مباريات','مباراة')+')'+(abTxt?' و'+abTxt:'')))});
+ 
  S.ppBusy=true;render();
  var job=tok().then(function(tk){return sbFetch('/rest/v1/news','POST',{tournament_id:t.cloud.id,title:ttl,body:'',paper_key:sid+':'+r,paper_no:r,stage_id:sid,items:items,tbl:tbl,stats:{played:pl,total:tot.length-abn,ab:abn}},tk);})
  .then(function(){nw.concat(abx).forEach(function(f){t.pp.cov.push(f.id);});t.pp.last[sid]=r;rows.filter(function(x){return x.rank===1;}).forEach(function(x){t.pp.ldr[ppLk(sid,x)]=x.id;});t.pp.types=t.pp.types||{};var ty=(t.pp.types[sid]=t.pp.types[sid]||[]);ty.push(items.map(function(x){return x.k;}));if(ty.length>2)ty.shift();save();})
@@ -1853,19 +1868,57 @@ function ppIssue(t,sid,r,auto){var fail=function(m){S.ppBusy=false;S.ppErrMsg=m;
  }catch(e){S.ppBusy=false;S.ppErrMsg='تعذر إصدار الجريدة بسبب خطأ غير متوقع: '+(e&&e.message?e.message:'خطأ غير معروف')+' — أعد المحاولة، وإن تكرر أبلغني بهذه الرسالة.';S.msg=S.ppErrMsg;try{render();}catch(_e){}}
 }
 function ppTrim(t,sid){return tok().then(function(tk){return sbFetch('/rest/v1/news?select=id&tournament_id=eq.'+encodeURIComponent(t.cloud.id)+'&paper_key=not.is.null&order=published_at.desc&limit=50','GET',null,tk).then(function(l){var old=(l||[]).slice(3);return old.reduce(function(p,x){return p.then(function(){return ppDelete(x.id);});},Promise.resolve());});}).catch(function(){});}
-function ppRows(rows){return rows.map(function(r){return '<tr><td><span class="rkc">'+esc(String(r[0]))+'</span></td><td class="pn">'+esc(r[1])+'</td><td>'+esc(String(r[2]))+'</td><td>'+(r[3]>0?'+':'')+esc(String(r[3]))+'</td><td><b>'+esc(String(r[4]))+'</b></td></tr>';}).join('');}
-function ppTable(p){var tb=p.tbl||[],hd='<thead><tr><th></th><th></th><th>لع</th><th>'+AR.gd+'</th><th>'+AR.pts+'</th></tr></thead>';
- if(tb&&tb.k==='ko')return '<div class="npt"><table class="ptb"><tbody>'+tb.rows.map(function(r){var d=r[2]!=null;return '<tr><td class="pn'+(r[4]===r[0]?' pw':'')+'">'+esc(r[0])+'</td><td><b>'+(d?r[2]+'-'+r[3]:'-')+'</b></td><td class="pn'+(r[4]===r[1]?' pw':'')+'">'+esc(r[1])+'</td></tr>';}).join('')+'</tbody></table></div>';
- if(tb&&tb.k==='grp')return '<div class="npt">'+tb.g.map(function(g){return '<table class="ptb" style="margin-bottom:8px"><caption style="font-weight:700;font-size:12px;padding:3px 0">المجموعة '+esc(g.n)+'</caption>'+hd+'<tbody>'+ppRows(g.rows)+'</tbody></table>';}).join('')+'</div>';
- return '<div class="npt"><table class="ptb">'+hd+'<tbody>'+ppRows(Array.isArray(tb)?tb:[])+'</tbody></table></div>';}
+function ppRows(rows){rows=rows||[];var full=rows[0]&&rows[0].length>=8;
+ return rows.map(function(r){var gd=full?r[6]:r[3],pt=full?r[7]:r[4];
+  return '<tr><td><span class="rkc">'+esc(String(r[0]))+'</span></td><td class="pn">'+esc(r[1])+'</td><td>'+esc(String(r[2]))+'</td>'+(full?'<td>'+esc(String(r[3]))+'</td><td>'+esc(String(r[4]))+'</td><td>'+esc(String(r[5]))+'</td>':'')+'<td dir="ltr">'+(gd>0?'+':'')+esc(String(gd))+'</td><td><b>'+esc(String(pt))+'</b></td></tr>';}).join('');}
+function ppHead(rows){var full=rows&&rows[0]&&rows[0].length>=8;
+ return '<thead><tr><th style="width:6%">#</th><th class="pn" style="width:31%">الفريق</th><th style="width:9%">لع</th>'+(full?'<th style="width:8%">ف</th><th style="width:8%">ت</th><th style="width:8%">خ</th>':'')+'<th style="width:15%">+/-</th><th style="width:15%">نقاط</th></tr></thead>';}
+function ppTable(p){var tb=p.tbl||[];
+ if(tb&&tb.k==='ko')return '<div class="npt2"><b class="tth">جدول المواجهات</b><table class="ptb"><thead><tr><th class="pn">الفريق</th><th>النتيجة</th><th class="pn">الفريق</th></tr></thead><tbody>'+tb.rows.map(function(r){var d=r[2]!=null;return '<tr><td class="pn'+(r[4]===r[0]?' pw':'')+'">'+esc(r[0])+'</td><td><b>'+(d?r[2]+'-'+r[3]:'-')+'</b></td><td class="pn'+(r[4]===r[1]?' pw':'')+'">'+esc(r[1])+'</td></tr>';}).join('')+'</tbody></table></div>';
+ if(tb&&tb.k==='grp')return '<div class="npt2"><b class="tth">جدول الترتيب</b>'+tb.g.map(function(g){return '<table class="ptb" style="margin-bottom:10px"><caption style="font-weight:800;font-size:12px;padding:4px 0;text-align:start">المجموعة '+esc(g.n)+'</caption>'+ppHead(g.rows)+'<tbody>'+ppRows(g.rows)+'</tbody></table>';}).join('')+'</div>';
+ var rows=Array.isArray(tb)?tb:[];
+ return '<div class="npt2"><b class="tth">جدول الترتيب</b><table class="ptb">'+ppHead(rows)+'<tbody>'+ppRows(rows)+'</tbody></table></div>';}
+
+function ppKick(x){var k=String((x&&x.k)||'');
+ if(k==='lead')return 'الصدارة';if(k==='biggest')return 'أكبر فوز';if(k==='goals')return 'مباراة الأهداف';
+ if(k==='dull')return 'مباراة مغلقة';if(k==='top')return 'قمة الجولة';if(k==='draws')return 'التعادلات';
+ if(k==='upset')return 'مفاجأة الجولة';if(k==='attack')return 'الهجوم';if(k==='defence')return 'الدفاع';
+ if(k==='climb')return 'صعود';if(k==='streak')return 'سلسلة نتائج';if(k==='slump')return 'تراجع';
+ if(k==='next')return 'تقديم الجولة القادمة';if(k==='ns')return 'انطلاق الموسم';if(k==='hof')return 'قاعة الشرف';
+ if(k.indexOf('q')===0)return 'تأهل';if(k.indexOf('cb')===0)return 'عودة إلى المقدمة';
+ if(k.indexOf('dd')===0||k.indexOf('fo')===0)return 'تراجع في الترتيب';if(k.indexOf('moves')===0)return 'صعود وهبوط';
+ return '';}
+function ppNxHtml(nx){return '<div class="nfx">'+nx.map(function(x){return '<div class="nfxr"><span class="nfxs">'+esc(x.hn)+'<i class="rkc">'+x.hr+'</i></span><span class="nfxx">×</span><span class="nfxs"><i class="rkc">'+x.ar+'</i>'+esc(x.an)+'</span></div><div class="nfxl">'+esc(x.lt)+'</div>';}).join('')+'</div>';}
+function ppItemHtml(p,x,i,own,open,isLead){var kick=ppKick(x);
+ var h='<div class="pit'+(isLead?' lead':'')+(x.k==='qual'?' qs':x.k==='elim'?' qe':'')+'">';
+ h+='<div class="pptk"'+(own?' data-a="ppsel" data-id="'+esc(p.id)+'" data-i="'+i+'"':'')+'>';
+ if(kick)h+='<span class="pk">'+esc(kick)+'</span>';
+ h+='<b class="tx">'+esc(x.x)+'</b>';
+ if(x.b)h+='<p>'+esc(x.b)+'</p>';
+ h+='</div>';
+ if(x.nx&&x.nx.length)h+=ppNxHtml(x.nx);
+ if(x.img&&nwOk(x.img))h+='<img class="nwi" src="'+esc(x.img)+'" alt="" loading="lazy">';
+ if(x.aud&&nwOk(x.aud))h+='<audio class="nwa" controls preload="none" src="'+esc(x.aud)+'"></audio>';
+ if(x.vid&&nwVOk(x.vid))h+='<video class="nwv" controls preload="none" playsinline src="'+esc(x.vid)+'"></video>';
+ if(String(x.k||'').indexOf('tpl')===0)h+='<br><span class="ptag">خبر افتراضي</span>';
+ if(x.ed)h+='<div class="edl">عُدّل: '+esc(x.ed.w||'تعديل')+(x.ed.t?' · '+nwDate(new Date(x.ed.t).toISOString()):'')+'</div>';
+ if(x.oc)h+='<div class="ocm"><b>تعليق المنظم:</b> '+esc(x.oc)+'</div>';
+ if(open){
+  if(S.ppOC&&S.ppOC.id===p.id&&S.ppOC.i===i)h+='<div style="margin-top:6px"><textarea id="ppoc-t" rows="2" maxlength="200" style="min-height:96px">'+esc(S.ppOC.t||'')+'</textarea><div class="row" style="margin-top:6px"><button class="sm" data-a="ppocs">حفظ التعليق</button><button class="sec sm" data-a="ppoc">إلغاء</button>'+(x.oc?'<button class="red sm" data-a="ppocd">حذف التعليق</button>':'')+'</div></div>';
+  else h+='<div class="acts"><button class="sec sm" data-a="ppedit" data-id="'+esc(p.id)+'" data-i="'+i+'">تعديل</button><button class="red sm" data-a="ppdel" data-id="'+esc(p.id)+'" data-i="'+i+'">'+(S.nwDel===p.id+':'+i?'اضغط مرة ثانية':'حذف')+'</button><button class="sec sm" data-a="ppoc" data-id="'+esc(p.id)+'" data-i="'+i+'">تعليق المنظم</button></div>';
+ }
+ return h+'</div>';}
 function ppCard(p,own,kids){kids=kids||[];var its=Array.isArray(p.items)?p.items:[],st=p.stats||{};
+ var sel=(S.ppSel&&S.ppSel.id===p.id)?S.ppSel.i:-1;
+ var li=0,found=false;its.forEach(function(x,i){if(found)return;var k=String(x.k||'');if(k!=='next'&&k!=='ns'&&k!=='hof'&&k.indexOf('moves')!==0){li=i;found=true;}});
  var h='<div class="card nwc"><div class="pph"><b>'+esc(p.title)+'</b><small class="mut">'+nwDate(p.published_at)+'</small></div>';
  if(st.total&&st.played<st.total)h+='<small class="mut">لُعبت '+st.played+' من '+st.total+' مباريات في هذه الجولة</small>';
- if(st.ab)h+='<small class="mut">'+(st.ab===1?'مباراة واحدة ملغاة':st.ab===2?'مباراتان ملغاتان':st.ab+' مباريات ملغاة')+' في هذه الجولة</small>';
- h+='<div class="npp"><div class="npn">'+its.map(function(x,i){return '<div class="pit'+(x.k==='qual'?' qs':x.k==='elim'?' qe':x.k==='comeback'?' qc':x.k==='drop'?' qd':x.k==='flew'?' qf':'')+'">'+'<b>'+esc(x.x)+'</b>'+(x.b?'<div class="mut" style="font-size:12.5px;margin-top:3px">'+esc(x.b)+'</div>':'')+(nwOk(x.img)?'<img class="nwi" src="'+esc(x.img)+'" alt="" loading="lazy">':'')+(nwOk(x.aud)?'<audio class="nwa" controls preload="none" src="'+esc(x.aud)+'"></audio>':'')+(nwVOk(x.vid)?'<video class="nwv" controls preload="none" playsinline src="'+esc(x.vid)+'"></video>':'')+((x.k||'').indexOf('tpl')===0?'<span class="ptag">خبر افتراضي</span>':'')+(x.ed?'<div class="edl">عُدّل: '+esc(x.ed.w||'تعديل')+(x.ed.t?' · '+nwDate(new Date(x.ed.t).toISOString()):'')+'</div>':'')+(x.oc?'<div class="ocm"><b>تعليق المنظم:</b> '+esc(x.oc)+'</div>':'')+(S.ppOC&&S.ppOC.id===p.id&&S.ppOC.i===i?'<div style="margin-top:6px"><textarea id="ppoc-t" rows="2" maxlength="200" style="min-height:96px">'+esc(S.ppOC.t||'')+'</textarea><div class="row" style="margin-top:6px"><button class="sm" data-a="ppocs">حفظ التعليق</button><button class="sec sm" data-a="ppoc">إلغاء</button>'+(x.oc?'<button class="red sm" data-a="ppocd">حذف التعليق</button>':'')+'</div></div>':'')+(own?'<div class="row" style="margin-top:4px"><button class="sec sm" data-a="ppedit" data-id="'+esc(p.id)+'" data-i="'+i+'">تعديل</button><button class="red sm" data-a="ppdel" data-id="'+esc(p.id)+'" data-i="'+i+'">'+(S.nwDel===p.id+':'+i?'اضغط مرة ثانية':'حذف')+'</button>'+'<button class="sec sm" data-a="ppoc" data-id="'+esc(p.id)+'" data-i="'+i+'">تعليق المنظم</button></div>':'')+'</div>';}).join('')+(its.length?'':'<small class="mut">لا توجد أخبار</small>')+'</div>'+ppTable(p)+'</div>';
- if(kids.length||own)h+='<h4 style="margin:14px 0 4px">أخبار المنظم'+(own?' ('+kids.length+'/10)':'')+'</h4>'+kids.map(function(c){return nwPost(c,own);}).join('');
- if(own)h+=(kids.length>=10?'<small class="mut">وصلت للحد الأقصى: 10 أخبار</small>':'<button class="sec sm" data-a="nwnew" data-pid="'+esc(p.id)+'" style="margin-top:6px">'+IC.plus+'إضافة خبر لهذه الجريدة</button>');
- if(own)h+='<button class="red sm" data-a="nwdel" data-id="'+esc(p.id)+'" style="margin-top:10px">'+(S.nwDel===p.id?'اضغط مرة ثانية للتأكيد':'حذف الجريدة مع أخبارها وملفاتها')+'</button>';
+ h+='<div class="npp"><div class="npn">'+(its.length?its.map(function(x,i){return ppItemHtml(p,x,i,own,sel===i,i===li);}).join(''):'<small class="mut">لا توجد أخبار في هذه الجريدة</small>')+'</div></div>';
+ h+='<h4 style="margin:16px 0 4px">أخبار المنظم'+(own?' ('+kids.length+'/10)':'')+'</h4>';
+ h+=kids.length?kids.map(function(c){return nwPost(c,own);}).join(''):'<small class="mut">لا توجد أخبار من المنظم</small>';
+ if(own)h+=kids.length>=10?'<small class="mut">وصلت للحد الأقصى: 10 أخبار</small>':'<button class="sec sm" data-a="nwnew" data-pid="'+esc(p.id)+'" style="margin-top:8px">'+IC.plus+'إضافة خبر لهذه الجريدة</button>';
+ h+=ppTable(p);
+ if(own)h+='<button class="red sm" data-a="nwdel" data-id="'+esc(p.id)+'" style="margin-top:12px">'+(S.nwDel===p.id?'اضغط مرة ثانية للتأكيد':'حذف الجريدة مع أخبارها وملفاتها')+'</button>';
  return h+cBar('news',p.id)+'</div>';}
 function ppMedia(){var e=S.ppE,h='<div class="row" style="margin-top:12px;align-items:center">';
  if(e.img)h+='<img class="cp" style="width:46px;height:46px;border-radius:10px" src="'+e.img.prev+'" alt=""><button class="red sm" data-a="pprm" data-k="img">حذف الصورة</button>';
@@ -2092,6 +2145,7 @@ document.addEventListener('click',function(e){
   if(E2.aud){jobs=jobs.then(function(){return nwUp(E2.aud,E2.aud.type||'audio/mpeg');}).then(function(u){nwRmFile(old.aud);ni.aud=u;});}else if(E2.rma){jobs=jobs.then(function(){nwRmFile(old.aud);delete ni.aud;});}
   if(E2.vid){jobs=jobs.then(function(){return nwVUp(E2.vid,pe2.id);}).then(function(u){ni.vid=u;});}else if(E2.rmv){jobs=jobs.then(function(){return nwRmFile(old.vid);}).then(function(){delete ni.vid;});}
   jobs.then(function(){if(ch.length)ni.ed={t:Date.now(),w:ch.join('، ')};var its=pe2.items.slice();its[E2.i]=ni;return tok().then(function(tk){return sbFetch('/rest/v1/news?id=eq.'+encodeURIComponent(pe2.id),'PATCH',{items:its},tk);});}).then(function(){S.nwBusy=false;S.sheet=null;S.ppE=null;return nwLoad();},function(er){S.nwBusy=false;S.msg=er.message;render();});}}
+ else if(a==='ppsel'){var spid=el.getAttribute('data-id'),six=parseInt(el.getAttribute('data-i'),10);S.ppSel=(S.ppSel&&S.ppSel.id===spid&&S.ppSel.i===six)?null:{id:spid,i:six};S.ppOC=null;render();}
  else if(a==='ppdel'){var pk=el.getAttribute('data-id')+':'+el.getAttribute('data-i');if(S.nwDel!==pk){S.nwDel=pk;}else{S.nwDel=null;var pe3=(S.news||[]).find(function(x){return x.id===el.getAttribute('data-id');});if(pe3){var its3=pe3.items.slice();var gone=its3.splice(parseInt(el.getAttribute('data-i'),10),1)[0]||{};nwRmFile(gone.img);nwRmFile(gone.aud);nwRmFile(gone.vid);ppPatch(pe3.id,its3);}}}
  else if(a==='ppoc'){var poId=el.getAttribute('data-id');if(poId){var poP=(S.news||[]).find(function(x){return x.id===poId;}),poI=parseInt(el.getAttribute('data-i'),10),poIt=poP&&poP.items&&poP.items[poI];S.ppOC={id:poId,i:poI,t:(poIt&&poIt.oc)||''};}else{S.ppOC=null;}render();}
  else if(a==='ppocs'){var OC=S.ppOC;if(!OC||S.nwBusy)return;var ocT=(val('ppoc-t')||'').trim(),ocP=(S.news||[]).find(function(x){return x.id===OC.id;});if(!ocP)return;var ocI=ocP.items.slice();ocI[OC.i]=Object.assign({},ocI[OC.i],{oc:ocT.slice(0,200),oca:Date.now()});S.nwBusy=true;S.ppOC=null;ppPatch(ocP.id,ocI).then(function(){S.nwBusy=false;render();});}
