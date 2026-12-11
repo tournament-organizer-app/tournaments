@@ -346,6 +346,7 @@
     }
   }
 
+function defGroups(n){n=parseInt(n,10)||0;if(n<6)return 2;var best=0,g;for(g=2;g<=8;g++){if(n%g===0&&n/g>=4)best=g;}if(best)return best;for(g=2;g<=8;g++){if(n%g===0&&n/g>=3)return g;}return 4;}
   function buildTournament(o) {
     const t = { id: 't' + Date.now().toString(36) + Math.floor(R() * 1e4), name: o.name || 'Tournament', preset: o.preset, opts: Object.assign({ legs: 1, finalLegs: 1, autoDraw: false }, o.opts || {}), teams: [], stages: [], seq: 0, champion: null, created: Date.now(), adjust: [], vis: 'public', messages: [] };
     t.rules = { win: o.opts && o.opts.win != null ? o.opts.win : 3, draw: o.opts && o.opts.draw != null ? o.opts.draw : 1, loss: 0, tiebreak: (o.opts && o.opts.tiebreak) || ['gd', 'gf', 'h2h'] };
