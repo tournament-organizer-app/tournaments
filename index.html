@@ -598,7 +598,7 @@ function defGroups(n){n=parseInt(n,10)||0;if(n<6)return 2;var best=0,g;for(g=2;g
   function clearAb(t, stId, fid) {
     const st = stageOf(t, stId), f = st.fixtures.find(x => x.id === fid);
     if (!f) return false;
-    f.ab = null; if (f.hg0 != null || f.ag0 != null) { f.hg = f.hg0 == null ? null : f.hg0; f.ag = f.ag0 == null ? null : f.ag0; } delete f.hg0; delete f.ag0; advance(t); return true;
+    f.ab = null; if (f.hg0 != null || f.ag0 != null) { f.hg = f.hg0 == null ? null : f.hg0; f.ag = f.ag0 == null ? null : f.ag0; } delete f.hg0; delete f.ag0; if (st.status === 'done' && t.stages.indexOf(st) === t.stages.length - 1) { st.status = 'active'; t.champion = null; } advance(t); return true;
   }
   function setPen(t, stId, tieId, side) { const st = stageOf(t, stId); const x = st.ties.find(x => x.id === tieId); x.pen = side; if (!side) x.how = null; advance(t); }
 
