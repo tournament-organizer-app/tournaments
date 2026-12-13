@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>حذف الحساب</title>
+<style>
+:root{--br:#0f6b45;--bg:#f6f7f5;--card:#fff;--line:#e3e6e1;--mut:#5b6660;--red:#b3261e}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:#16201b;font-family:system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;line-height:1.85}
+header{background:var(--br);color:#fff;padding:22px 18px}
+header h1{margin:0;font-size:20px}
+header p{margin:6px 0 0;font-size:13px;opacity:.85}
+main{max-width:760px;margin:0 auto;padding:18px}
+section{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin-bottom:14px}
+h2{font-size:16px;margin:0 0 8px;color:var(--br)}
+p,li{font-size:14.5px}
+ul{margin:6px 0;padding-inline-start:20px}
+.mut{color:var(--mut);font-size:13px}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{border-bottom:1px solid var(--line);padding:8px 6px;text-align:right;vertical-align:top}
+th{color:var(--mut);font-weight:600;font-size:13px}
+footer{max-width:760px;margin:0 auto;padding:6px 18px 30px;color:var(--mut);font-size:12.5px}
+a{color:var(--br)}
+.btn{display:block;text-align:center;background:var(--br);color:#fff;text-decoration:none;padding:13px;border-radius:12px;font-weight:700;margin-top:10px}
+.btn.sec{background:#eef3ef;color:var(--br)}
+
+label{display:block;margin-top:12px;font-size:13.5px;color:#3c463f;font-weight:600}
+input[type=text],input[type=email],textarea{width:100%;margin-top:6px;padding:11px 12px;border:1px solid var(--line);border-radius:11px;font:inherit;font-size:14.5px;background:#fff}
+input:focus,textarea:focus{outline:2px solid #cfe3d7;border-color:var(--br)}
+label.chk{display:flex;gap:8px;align-items:flex-start;font-weight:500;margin-top:14px}
+label.chk input{margin-top:4px}
+button.btn{border:0;font:inherit;font-size:15px;cursor:pointer}
+button.btn[disabled]{opacity:.6;cursor:default}
+.msg{margin-top:10px;font-size:13.5px;color:var(--red)}
+.msg.ok{color:var(--br)}
+.done{background:#eef6f0;border:1px solid #cfe3d7;border-radius:14px;padding:16px;margin-top:14px}
+</style></head><body>
+<header><h1>حذف الحساب</h1><p>تطبيق منظم البطولات — آخر تحديث: 13 ديسمبر 2026</p></header>
+<main>
+
+<section><h2>حذف حسابك في تطبيق منظم البطولات</h2>
+<p>يمكنك حذف حسابك وكل ما يخصه في أي وقت. الحذف نهائي ولا يمكن التراجع عنه.</p></section>
+
+<section><h2>الطريقة الأولى: من داخل التطبيق (فوري)</h2>
+<ul>
+<li>افتح التطبيق وسجّل الدخول.</li>
+<li>اذهب إلى <b>الإعدادات</b>.</li>
+<li>اضغط <b>حذف حسابي</b>، ثم اكتب الرقم الظاهر للتأكيد.</li>
+</ul>
+<p class="mut">الحذف من داخل التطبيق متاح لكل الحسابات، بما فيها حساب المالك.</p></section>
+
+<section id="request"><h2>الطريقة الثانية: طلب من خارج التطبيق</h2>
+<p>إن لم تستطع الدخول إلى التطبيق، أرسل الطلب من هنا. اكتب البريد المسجل في حسابك، وسننفّذ الحذف بعد التحقق من ملكية الحساب.</p>
+<form id="delform" novalidate>
+  <label for="em">البريد الإلكتروني المسجل في حسابك</label>
+  <input id="em" name="email" type="email" dir="ltr" autocomplete="email" required placeholder="name@example.com">
+  <label for="nm">اسمك في التطبيق (اختياري)</label>
+  <input id="nm" name="name" type="text" maxlength="120">
+  <label for="rs">سبب الطلب (اختياري)</label>
+  <textarea id="rs" name="reason" rows="3" maxlength="1000"></textarea>
+  <input id="hp" name="website" type="text" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
+  <label class="chk"><input id="ok" type="checkbox" required> أفهم أن الحذف نهائي ولا يمكن التراجع عنه.</label>
+  <button class="btn" id="send" type="submit">إرسال طلب الحذف</button>
+  <div id="msg" class="msg" role="status" aria-live="polite"></div>
+</form>
+<div id="done" class="done" hidden>
+  <h2>تم استلام طلبك</h2>
+  <p>وصلنا طلب حذف الحساب للبريد <b id="done-em" dir="ltr"></b> الساعة <b id="done-at"></b>.</p>
+  <p>سنراجع الطلب ونتحقق من ملكية الحساب ثم نحذف الحساب ومحتواه. ولو أردت الحذف فورا، استخدم زر «حذف حسابي» داخل التطبيق.</p>
+  <a class="btn sec" href="/tournaments/privacy.html">سياسة الخصوصية</a>
+</div>
+</section>
+
+<section><h2>ما الذي يُحذف</h2>
+<table>
+<tr><th>العنصر</th><th>المصير</th></tr>
+<tr><td>الحساب (البريد، كلمة السر، الاسم)</td><td>يُحذف</td></tr>
+<tr><td>البطولات التي أنشأتها</td><td>تُحذف، ويفقدها متابعوها</td></tr>
+<tr><td>منشوراتك وتعليقاتك</td><td>تُحذف</td></tr>
+<tr><td>الصداقات وطلبات المتابعة</td><td>تُحذف</td></tr>
+<tr><td>الصور التي رفعتها</td><td>تُحذف</td></tr>
+<tr><td>رمز الإشعارات لجهازك</td><td>يُحذف</td></tr>
+<tr><td>سجل الاشتراك في Google Play</td><td>يبقى لدى Google Play حسب سياستها، ويُلغى الاشتراك من حسابك في Google Play</td></tr>
+</table></section>
+
+<section><h2>قبل أن تحذف</h2>
+<p>إن كان لديك اشتراك مدفوع، ألغِه من Google Play. حذف الحساب لا يلغي الاشتراك تلقائيا. وننصح بتصدير نتائج البطولات التي تريد الاحتفاظ بها.</p></section>
+</main>
+<footer>هذه صفحة عامة تخص تطبيق «منظم البطولات». الروابط: <a href="/tournaments/privacy.html">سياسة الخصوصية</a> · <a href="/tournaments/terms.html">شروط الاستخدام</a> · <a href="/tournaments/delete-account.html">حذف الحساب</a></footer>
+
+<script>
+(function(){
+  var K='sb_publishable_t5zvLhU4lRbKmL6mgGJ-aQ_iHhISuqN';
+  var URL='https://ihcdldqboucpfrqxhzfd.supabase.co/rest/v1/deletion_requests';
+  var f=document.getElementById('delform'), msg=document.getElementById('msg'),
+      btn=document.getElementById('send'), done=document.getElementById('done');
+  function bad(t){msg.className='msg';msg.textContent=t;}
+  f.addEventListener('submit',function(e){
+    e.preventDefault();
+    var em=(document.getElementById('em').value||'').trim();
+    var nm=(document.getElementById('nm').value||'').trim();
+    var rs=(document.getElementById('rs').value||'').trim();
+    var hp=(document.getElementById('hp').value||'').trim();
+    var ok=document.getElementById('ok').checked;
+    if(hp){bad('تعذر إرسال الطلب. حاول مرة أخرى.');return;}
+    if(!/^[^@\s]+@[^@\s]+\.[^@\s]{2,}$/.test(em)){bad('اكتب بريدا إلكترونيا صحيحا.');return;}
+    if(!ok){bad('لازم تأكيد أنك تفهم أن الحذف نهائي.');return;}
+    btn.disabled=true;msg.className='msg';msg.textContent='جارٍ الإرسال...';
+    fetch(URL,{method:'POST',headers:{'apikey':K,'Authorization':'Bearer '+K,'Content-Type':'application/json','Prefer':'return=minimal'},
+      body:JSON.stringify({email:em,name:nm||null,reason:rs||null,source:'web'})})
+    .then(function(r){ if(r.status===201||r.status===204){return true;} return r.text().then(function(t){throw new Error(r.status+' '+t.slice(0,120));}); })
+    .then(function(){
+      document.getElementById('done-em').textContent=em;
+      var d=new Date();
+      document.getElementById('done-at').textContent=d.toLocaleString('ar-EG',{dateStyle:'medium',timeStyle:'short'});
+      f.hidden=true;done.hidden=false;
+      done.scrollIntoView({block:'center'});
+    })
+    .catch(function(err){btn.disabled=false;bad('ما وصل الطلب. تحقق من الاتصال وحاول مرة أخرى، أو استخدم زر «حذف حسابي» داخل التطبيق.');});
+  });
+})();
+</script>
+</body></html>
